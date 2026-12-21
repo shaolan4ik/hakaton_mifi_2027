@@ -1,0 +1,49 @@
+{
+  "status": "running",
+  "argv": [
+    "L:\\PY\\projects\\hakaton2\\comparison-test\\src\\models\\compare_models.py",
+    "--data-dir",
+    "data/processed/ready",
+    "--split",
+    "test",
+    "--output",
+    "reports/comparison-test"
+  ],
+  "config": {
+    "cnn_directory": "deployment/cnn65/no_rd",
+    "lightgbm_directory": "deployment/lightgbm",
+    "rule": {
+      "name": "original_notebook_r10_er10",
+      "source_cell": 54,
+      "lookback_bars": 10,
+      "quantile_abs_r10": 0.67,
+      "quantile_er10": 0.5,
+      "comparison_operators": ">= and <="
+    },
+    "switch_tolerance_minutes": 3,
+    "feature_parity_rtol": 1e-05,
+    "feature_parity_atol": 1e-07,
+    "rule_thresholds": "configs/notebook-rule-thresholds.json"
+  },
+  "hashes": {
+    "deployment\\cnn65\\no_rd\\config.json": "11b6070b9dd7e9a2d089cbbdec470bd1ceed859045a21af762b7d89691b3963f",
+    "deployment\\cnn65\\no_rd\\model.pt": "bd8eec55d78c100abf108cd6619ca6795e3e47a6758596acd22ecd7d96d9dfa3",
+    "deployment\\cnn65\\no_rd\\normalization.json": "318b1ad111ce696c6d0c84eac4ae25e990a88aaa0f89088119b16d4c56188145",
+    "deployment\\cnn65\\no_rd\\postprocessing.json": "49255f0bf6fe0e9c79b89955eb2847e8c324feb26cda5d6b390b5b7b5fb5874c",
+    "deployment\\cnn65\\no_rd\\metrics.json": "c2ecc84fae3fde0871264137385ef19023148ef47a1434b439930117ee31d6b3",
+    "deployment\\lightgbm\\config.json": "1587880df573c20df763ddb989b85f138bce97a9b1d824ffe98ea084285cab74",
+    "deployment\\lightgbm\\lgb_12_final.txt": "917dd8009026ef2d1dc7a951f08c4551806d5718517474213dab3b7390e3d4d6",
+    "deployment\\lightgbm\\FEATURE_COLS_FINAL.json": "e9a4d3e10590936f50349ff0f3c272208682d4f1a78c66cbfa4ea1d4103375aa",
+    "deployment\\lightgbm\\features_final.py": "e32f18b63bbad5ffd4f3ec0176c47cc051c7987f5dcab2f723ad2839af18902d",
+    "configs\\notebook-rule-thresholds.json": "a3a3dc656eb217519b1363465c5f95519c357c2e69f360071a0833a339f8716c",
+    "configs\\comparison.json": "fc984b384afb5c2cc2492a3fc431dc6a0707632a7ce35201432279d89b8aeb7f",
+    "configs\\split_config.json": "fd23613bafbd3090a1c99377ba76aaca9a56758a0359cc44131ee840d95dda67",
+    "src\\models\\compare_models.py": "dc85942519db391d0049600be5c7d1cef90b9a4f6f953167f9a5dfc9fa819e88",
+    "src\\models\\notebook_rule.py": "898f92a0571c06a939bd33f9f4a78c87b42ff5bb081576a2647e13aa374665c1",
+    "notebooks\\Classic_ML_descision_2.ipynb": "77002a3b85cd4bc7acf91a8111372eecf7b32372547ff5bf9205cdbdd121893e"
+  },
+  "dataDir": "L:\\PY\\projects\\hakaton2\\comparison-test\\data\\processed\\ready",
+  "split": "test",
+  "majorityFromTrain": 0,
+  "ruleFrozenBeforeEvaluation": true
+}

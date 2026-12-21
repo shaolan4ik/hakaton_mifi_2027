@@ -1,0 +1,230 @@
+{
+  "metrics": {
+    "accuracy": 0.48000147990707204,
+    "macro_f1": 0.40046555883715235,
+    "balanced_accuracy": 0.42719426445612374,
+    "per_class": {
+      "-1": {
+        "precision": 0.3918983501641524,
+        "recall": 0.32768670784359716,
+        "f1": 0.3569275897144749,
+        "support": 460452,
+        "predicted": 385008
+      },
+      "0": {
+        "precision": 0.5212236598962325,
+        "recall": 0.8151632147392294,
+        "f1": 0.6358672960104589,
+        "support": 662287,
+        "predicted": 1035778
+      },
+      "1": {
+        "precision": 0.42024782135076255,
+        "recall": 0.13873287078554458,
+        "f1": 0.20860179078652327,
+        "support": 444927,
+        "predicted": 146880
+      }
+    },
+    "confusion_matrix": [
+      [
+        150884,
+        254323,
+        55245
+      ],
+      [
+        92506,
+        539872,
+        29909
+      ],
+      [
+        141618,
+        241583,
+        61726
+      ]
+    ]
+  },
+  "time_metrics": {
+    "true_state_durations": {
+      "-1": {
+        "observed_minutes": {
+          "count": 60633,
+          "mean": 7.594082430359705,
+          "median": 6.0,
+          "p95": 19.0
+        },
+        "completed_minutes": {
+          "count": 60262,
+          "mean": 7.602568782980983,
+          "median": 6.0,
+          "p95": 19.0
+        }
+      },
+      "0": {
+        "observed_minutes": {
+          "count": 93411,
+          "mean": 7.090032223185706,
+          "median": 4.0,
+          "p95": 24.0
+        },
+        "completed_minutes": {
+          "count": 92700,
+          "mean": 7.027098166127292,
+          "median": 4.0,
+          "p95": 24.0
+        }
+      },
+      "1": {
+        "observed_minutes": {
+          "count": 57975,
+          "mean": 7.674463130659767,
+          "median": 6.0,
+          "p95": 20.0
+        },
+        "completed_minutes": {
+          "count": 57433,
+          "mean": 7.694008670973134,
+          "median": 6.0,
+          "p95": 20.0
+        }
+      },
+      "all": {
+        "observed_minutes": {
+          "count": 212019,
+          "mean": 7.393988274635764,
+          "median": 5.0,
+          "p95": 21.0
+        },
+        "completed_minutes": {
+          "count": 210395,
+          "mean": 7.37397751847715,
+          "median": 5.0,
+          "p95": 21.0
+        }
+      }
+    },
+    "predicted_state_durations": {
+      "-1": {
+        "observed_minutes": {
+          "count": 60101,
+          "mean": 6.406016538826309,
+          "median": 2.0,
+          "p95": 26.0
+        },
+        "completed_minutes": {
+          "count": 59575,
+          "mean": 6.304691565253882,
+          "median": 2.0,
+          "p95": 25.0
+        }
+      },
+      "0": {
+        "observed_minutes": {
+          "count": 38441,
+          "mean": 26.94461642517104,
+          "median": 3.0,
+          "p95": 110.0
+        },
+        "completed_minutes": {
+          "count": 37579,
+          "mean": 20.463077782804227,
+          "median": 3.0,
+          "p95": 89.0
+        }
+      },
+      "1": {
+        "observed_minutes": {
+          "count": 37544,
+          "mean": 3.912209673982527,
+          "median": 1.0,
+          "p95": 13.0
+        },
+        "completed_minutes": {
+          "count": 37335,
+          "mean": 3.8156957278692913,
+          "median": 1.0,
+          "p95": 13.0
+        }
+      },
+      "all": {
+        "observed_minutes": {
+          "count": 136086,
+          "mean": 11.51967138427171,
+          "median": 2.0,
+          "p95": 37.0
+        },
+        "completed_minutes": {
+          "count": 134489,
+          "mean": 9.569875603209184,
+          "median": 2.0,
+          "p95": 33.0
+        }
+      }
+    },
+    "exact_switches": {
+      "tolerance_minutes": 0,
+      "adjacent_minutes": 1566854,
+      "true_switches": 211207,
+      "predicted_switches": 135274,
+      "true_switches_per_hour": 8.08781162763091,
+      "predicted_switches_per_hour": 5.180086976833834,
+      "matched": 3896,
+      "false_switches": 131378,
+      "false_switch_rate": 0.971199195706492,
+      "false_switches_per_hour": 5.0308963055906935,
+      "missed_switches": 207311,
+      "missed_switch_rate": 0.9815536416880122,
+      "signed_delay_minutes": {
+        "count": 3896,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "absolute_delay_minutes": {
+        "count": 3896,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "early": 0,
+      "on_time": 3896,
+      "late": 0
+    },
+    "tolerant_switches": {
+      "tolerance_minutes": 3,
+      "adjacent_minutes": 1566854,
+      "true_switches": 211207,
+      "predicted_switches": 135274,
+      "true_switches_per_hour": 8.08781162763091,
+      "predicted_switches_per_hour": 5.180086976833834,
+      "matched": 23541,
+      "false_switches": 111733,
+      "false_switch_rate": 0.8259754276505463,
+      "false_switches_per_hour": 4.278624555957352,
+      "missed_switches": 187666,
+      "missed_switch_rate": 0.8885406260209179,
+      "signed_delay_minutes": {
+        "count": 23541,
+        "mean": -0.03614969627458477,
+        "median": 0.0,
+        "p95": 3.0
+      },
+      "absolute_delay_minutes": {
+        "count": 23541,
+        "mean": 1.6674312900896309,
+        "median": 2.0,
+        "p95": 3.0
+      },
+      "early": 10023,
+      "on_time": 3157,
+      "late": 10361
+    }
+  },
+  "confidence": {
+    "threshold": 0.6,
+    "mean_max_probability": 0.4829238951206207,
+    "median_max_probability": 0.4491807222366333,
+    "low_confidence_windows": 1306462,
+    "low_confidence_fraction": 0.8333803246354772
+  }
+}
