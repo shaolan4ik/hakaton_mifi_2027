@@ -1,0 +1,1 @@
+# hakaton_mifi_2027
