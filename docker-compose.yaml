@@ -1,0 +1,32 @@
+x-marketscreener: &marketscreener
+  image: marketscreener:local
+  build: .
+  pull_policy: never
+  init: true
+  volumes:
+    # Mount the whole SQLite directory, including its WAL and SHM files.
+    - type: bind
+      source: ./runtime
+      target: /app/runtime
+
+services:
+  worker:
+    <<: *marketscreener
+    environment:
+      MS_API_USERNAME: XXXXXXXX
+      MS_API_PASSWORD: XXXXXXXX
+
+  charts:
+    <<: *marketscreener
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - src/service/charts.py
+      - --server.address=0.0.0.0
+      - --server.port=8502
+      - --server.headless=true
+      - --browser.gatherUsageStats=false
+    ports:
+      - "127.0.0.1:8502:8502"

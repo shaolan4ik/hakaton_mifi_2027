@@ -1,0 +1,947 @@
+{
+  "method": "original_notebook_r10_er10",
+  "source_notebook": "notebooks/Classic_ML_descision_2.ipynb",
+  "source_cell": 54,
+  "calibration_split": "train",
+  "train_windows": 4461084,
+  "train_symbols": 232,
+  "quantile_abs_r10": 0.67,
+  "quantile_er10": 0.5,
+  "input_feature_dtype": "float32",
+  "thresholds": {
+    "t_r10": 0.0033848616294562817,
+    "t_er10": 0.30434781312942505
+  },
+  "matches_saved_rounded_notebook_thresholds": true,
+  "inputs": [
+    {
+      "path": "train/symbol=0G.csv.gz",
+      "sha256": "2f0079853579bfc2e0b5854229f0678cdd47c539b0ad448eafc653a59e666e18"
+    },
+    {
+      "path": "train/symbol=10000NEX.csv.gz",
+      "sha256": "aaca45a531a845de85784f9d0b39a34d616fd10567b2cc6c0366eeee43304330"
+    },
+    {
+      "path": "train/symbol=1000PEPE.csv.gz",
+      "sha256": "e7d0a44820024c4d8b551a54f13d9ed9a6fbf3e45498c37a7d63cf7de2416ad9"
+    },
+    {
+      "path": "train/symbol=1000RATS.csv.gz",
+      "sha256": "20aed21e0748e9ba7d26547dd9b4fb331eff7dea390e6bb064cdd995b7b9ca15"
+    },
+    {
+      "path": "train/symbol=1000TAG.csv.gz",
+      "sha256": "2cb8055142e61195d9891b077928d381a89b69a8df51d403efc4c4bff655711e"
+    },
+    {
+      "path": "train/symbol=1000XEC.csv.gz",
+      "sha256": "ba0e494b3743fc2b48fb0323e02437cd6e9c42b5e4a59059c7084b94857abe9a"
+    },
+    {
+      "path": "train/symbol=2Z.csv.gz",
+      "sha256": "852fb660e8f3443fdc626905b17491fe0095bd6f0d8c9cc5ab499fb65d4b6543"
+    },
+    {
+      "path": "train/symbol=4.csv.gz",
+      "sha256": "5ad10ce8d428d4f4aa15f679d8d1cab205103a37572807ddb1c97ff91abc8bf7"
+    },
+    {
+      "path": "train/symbol=4STOCK.csv.gz",
+      "sha256": "1b62b698740af025c6b88504e73848917d70a580599ea25cc4199b5d7bc9d5b3"
+    },
+    {
+      "path": "train/symbol=ACE.csv.gz",
+      "sha256": "7e4fc772b3da10c947ac999d562e9b0c8a0406dab3dfcb81d33a18d7fa1977bc"
+    },
+    {
+      "path": "train/symbol=ACT.csv.gz",
+      "sha256": "d5c4ee319e5d7c968600bfea582d8ab633dbbed06e99a0c13c0ca66f32b168ce"
+    },
+    {
+      "path": "train/symbol=AEON.csv.gz",
+      "sha256": "60a7b2cd64a4738d61da87d3d17075ef737f19c4d43b8b40894079ce343195f9"
+    },
+    {
+      "path": "train/symbol=AGI.csv.gz",
+      "sha256": "659cf6709720be9a12e4df5f90646360d1317ffa7a8f78bec68ce372c7039207"
+    },
+    {
+      "path": "train/symbol=AGLD.csv.gz",
+      "sha256": "59883ce01b1ae09f5d0b32084eb2e3b2b29ff6c9d91c093c88c784beecb55280"
+    },
+    {
+      "path": "train/symbol=AIO.csv.gz",
+      "sha256": "649df25fb05a752fb6badb6c49e13dfdd9039aaa9a9912894591d10bb43080f6"
+    },
+    {
+      "path": "train/symbol=AIOZ.csv.gz",
+      "sha256": "3297bc589d2dbfb9b67db09503cebed491fe90bc7f9d40baca7787a885b88011"
+    },
+    {
+      "path": "train/symbol=AKE.csv.gz",
+      "sha256": "0729ecfdccbf6bd4154543d21d30dabf398c165dd625eb80228801285ca11137"
+    },
+    {
+      "path": "train/symbol=ALCH.csv.gz",
+      "sha256": "ccb9e8da1f4b7b89eede9b24d72e4c6dfae2cc391fdcb6d47a160295f94e3514"
+    },
+    {
+      "path": "train/symbol=ALLO.csv.gz",
+      "sha256": "039238e8e96f74d31c98b21399cf74e92a24ebd8d40536848ffb101f2cfc2e1f"
+    },
+    {
+      "path": "train/symbol=ALPINE.csv.gz",
+      "sha256": "0d5c7bd982534bf3ad863a0eb61b04a7c821ac124390a547d975d48c5ff7b2de"
+    },
+    {
+      "path": "train/symbol=AMC.csv.gz",
+      "sha256": "00f786245fae37ce924428e0adca129cf131026b52d33b915f85d7515c961414"
+    },
+    {
+      "path": "train/symbol=API3.csv.gz",
+      "sha256": "e04a8312894555ff002efdb036da8402588a0bd2322336fcb016117512348808"
+    },
+    {
+      "path": "train/symbol=APR.csv.gz",
+      "sha256": "2b7a263f39ed9d425112bbe5f4686fd6765116466779fb29b4ee2a1e48d5eb6b"
+    },
+    {
+      "path": "train/symbol=AR.csv.gz",
+      "sha256": "9da1122137f531501cbf1b7e1140f3da8bc9c0e6803bb2c1e9c87a8f68d9944e"
+    },
+    {
+      "path": "train/symbol=ARB.csv.gz",
+      "sha256": "1ef4636788b6c8fcc277fe46d2a30b3ed53acaa2ed8490bbd4f139391feb28a6"
+    },
+    {
+      "path": "train/symbol=ARC.csv.gz",
+      "sha256": "7b1fc209288e1993d1db52b4284ed86a9b7796646c191181a8e023651f061d1b"
+    },
+    {
+      "path": "train/symbol=ARK.csv.gz",
+      "sha256": "0c72f9c23033d176b4b479f68a5e7e3bfaebae198d9c81a94f2068aeea5ea2dd"
+    },
+    {
+      "path": "train/symbol=ARX.csv.gz",
+      "sha256": "4721cf9782832e29f254c56338efe9f4b9092f1a10a6b295f88dc790247139f9"
+    },
+    {
+      "path": "train/symbol=ASTR.csv.gz",
+      "sha256": "001bac997330cbfb2444a3c452312f08c3392454a7d28de5acfac3dbb5e4eac1"
+    },
+    {
+      "path": "train/symbol=ASTS.csv.gz",
+      "sha256": "9a2deaf8db688dd255a6cab0d0dc759f8e0d5b4ed72779aad84096a7b9a93007"
+    },
+    {
+      "path": "train/symbol=ATH.csv.gz",
+      "sha256": "3afed61b6acf28044e2fe1ac754fb4c80d7f2f3265591fa6a381880e31585284"
+    },
+    {
+      "path": "train/symbol=AVA.csv.gz",
+      "sha256": "8da66a911c76f3d2e6fa746ff6b7f4759745600125b35d91139b4886f627af57"
+    },
+    {
+      "path": "train/symbol=AVAAI.csv.gz",
+      "sha256": "040177c6da36c927a17695d88a92f2991249d15ab2bb0448a13d115134306852"
+    },
+    {
+      "path": "train/symbol=AZTEC.csv.gz",
+      "sha256": "b3077ba308bd485c06037e79f98dcd61fbc048baec8dd60a6101d4a3abce8f52"
+    },
+    {
+      "path": "train/symbol=B.csv.gz",
+      "sha256": "65d770c9600a02a1a48466ea94e6455ae5f151391514ab263a5ce691a1e7de9b"
+    },
+    {
+      "path": "train/symbol=B2.csv.gz",
+      "sha256": "3deb72efd4fc973e51e764f35337609f8331bcfb140c20a1f802d0b65643f001"
+    },
+    {
+      "path": "train/symbol=B3.csv.gz",
+      "sha256": "ab901f7bf5cba5487158baaa1318773a84284079b2b24e863a2bcecffce542e7"
+    },
+    {
+      "path": "train/symbol=BABY.csv.gz",
+      "sha256": "8810724e3d7e56dcdcc4264a56863c2a8419df1c241e0e5bf119de987bf71898"
+    },
+    {
+      "path": "train/symbol=BANANAS31.csv.gz",
+      "sha256": "7b99492b597d70fe502b3d4e2ce5daffa02570ff022dcbc9d7fc2091c59718f2"
+    },
+    {
+      "path": "train/symbol=BANK.csv.gz",
+      "sha256": "d9aa089d195975596604839f6a4d0fd8ec768cbbf91465e5221492901677a9c2"
+    },
+    {
+      "path": "train/symbol=BASED.csv.gz",
+      "sha256": "a059b9a7871c4ec0e5dc465dca0931236cd92d58eeb50411973312256ec192fc"
+    },
+    {
+      "path": "train/symbol=BAT.csv.gz",
+      "sha256": "8bb8cc66fcd90d2caff6e8d500ff136cfac5d72d60f75bb0dab49a39d43e56b2"
+    },
+    {
+      "path": "train/symbol=BEAM.csv.gz",
+      "sha256": "83a9eba716993a4ed6ccbf0d342785c15b3695dc986277ea0c742c17ee2505a1"
+    },
+    {
+      "path": "train/symbol=BEAT.csv.gz",
+      "sha256": "8b2310441656b04ad1b736c8b151e1dfea23db52fe4197eb4b0322df3f237141"
+    },
+    {
+      "path": "train/symbol=BEL.csv.gz",
+      "sha256": "a6290c4fa936875cd86d53ec0098f69ff2ffa530b4f0ee7811aa48ebc88c3073"
+    },
+    {
+      "path": "train/symbol=BICO.csv.gz",
+      "sha256": "4cb47db4e00bc326d2c915693dacdb5d81e0b3e32114e63ffd15c80f96913c7f"
+    },
+    {
+      "path": "train/symbol=BILL.csv.gz",
+      "sha256": "b58ebcc4b734903c3a9c8adb2ed4feacff8cd43f9f21a8a6b03973ba0dc4a208"
+    },
+    {
+      "path": "train/symbol=BLAST.csv.gz",
+      "sha256": "55dd69020d7aa65340699671b5c5e6bc099dc3e79340dc1afe0ec17f238d34f6"
+    },
+    {
+      "path": "train/symbol=BLESS.csv.gz",
+      "sha256": "ea076e154699a03a90e4c2bfb24af7be627720a8af194b0222de32323853515f"
+    },
+    {
+      "path": "train/symbol=BLUAI.csv.gz",
+      "sha256": "997b6ce2ed9b91a7f4b21eaf8e3ee23b9cbe9b7f686f996ffac3968dea8b9349"
+    },
+    {
+      "path": "train/symbol=BOBA.csv.gz",
+      "sha256": "3e656a124e40cc59ace3445adc6fe3949eb289458ec85b55a818e2357f4e1e2c"
+    },
+    {
+      "path": "train/symbol=BOME.csv.gz",
+      "sha256": "c0dc876e275cf5b8c7ea02e8a5dd138f049f4a17d5c435521beba588cc9d9b77"
+    },
+    {
+      "path": "train/symbol=BR.csv.gz",
+      "sha256": "df2dfd73cb9bb59d823f38aea6b5486999d6bf38fbf4b375ee3e7fc3cb2424d1"
+    },
+    {
+      "path": "train/symbol=BROCCOLI.csv.gz",
+      "sha256": "96e6f1b9e7a6a155422d6aa91105082d79bc25f5f9f94f406ebf1cb51ebc19bd"
+    },
+    {
+      "path": "train/symbol=BSB.csv.gz",
+      "sha256": "9fdff1d7e181b9d7584ad7beda9e4acc5a7d71bda7af2947b9607d648859a0c9"
+    },
+    {
+      "path": "train/symbol=BSP.csv.gz",
+      "sha256": "3c67260f1a94acf5693b58912e4aced07c91a5b9e4a7cc01e3a02e55acbafe20"
+    },
+    {
+      "path": "train/symbol=BTR.csv.gz",
+      "sha256": "ebb866777bf16f393e20441d3943504415ba3fef455ca08b1f5fece98ef6cfa4"
+    },
+    {
+      "path": "train/symbol=BTW.csv.gz",
+      "sha256": "2723a1ee3dd9bedf9c80bc3ecfff449c6104af878a674ee65309dfa5a3b54ce6"
+    },
+    {
+      "path": "train/symbol=C.csv.gz",
+      "sha256": "97d0a9b08f2abac38ff3c7ff3ea28af0762faf410d18e87a506ea998330ab521"
+    },
+    {
+      "path": "train/symbol=CAP.csv.gz",
+      "sha256": "02859b600317744daadd69ac68ce4f24fbf512d15258ba629134bc2449ca2756"
+    },
+    {
+      "path": "train/symbol=CASHCAT.csv.gz",
+      "sha256": "256cc76f6e9e24d9e45723b048cfba20c8e875eece046316088fab97b4c12b51"
+    },
+    {
+      "path": "train/symbol=CELO.csv.gz",
+      "sha256": "74901fadbc9be585faffc8c53aa23ccb423bc0a3bf8932cd197193ac02fe3572"
+    },
+    {
+      "path": "train/symbol=CHIP.csv.gz",
+      "sha256": "cf0ae5edd5d6a990fa61d33f189303f071c5638b6b92cf66f911fd8d9e209c91"
+    },
+    {
+      "path": "train/symbol=CKB.csv.gz",
+      "sha256": "5269080c337cf3a6b93364217138cfcaceb1f53ca92abb70a0d15da1c9dc2862"
+    },
+    {
+      "path": "train/symbol=CLO.csv.gz",
+      "sha256": "cf952bacdffe69369861c624a08c0d0dc2c50dc756af574af31f8fbd96c2d59b"
+    },
+    {
+      "path": "train/symbol=COAI.csv.gz",
+      "sha256": "068508319365e695ae2f6ef473f586f08191267f0450e5f51babacaa40f13a91"
+    },
+    {
+      "path": "train/symbol=COTI.csv.gz",
+      "sha256": "4864f4bb17681e651154da490f027656fb9cffaf64c21dc41723c74ed2564f33"
+    },
+    {
+      "path": "train/symbol=CROSS.csv.gz",
+      "sha256": "e5e978a9b7b52b7a7cc9be56d06214eb6e32ff026b50f7e41f806f9137dcda8a"
+    },
+    {
+      "path": "train/symbol=CT.csv.gz",
+      "sha256": "94951df3ef50fa51b246a6d900932091e4d5331c56c99b8e17cb83ce2b82cb01"
+    },
+    {
+      "path": "train/symbol=CTR.csv.gz",
+      "sha256": "ac1d7834ca5e9ca4c8e4b6527f8fb443b0519117216bac14250edeaa21f362b8"
+    },
+    {
+      "path": "train/symbol=CVC.csv.gz",
+      "sha256": "c66f58c8500d2da78365d9a0a95660bb2985c9d2485bc4feddc932b60513a97f"
+    },
+    {
+      "path": "train/symbol=CYBER.csv.gz",
+      "sha256": "d3f1ad1bb4828658f765f86ace5720973719c29b293d75c0f9b73b0169adb0ca"
+    },
+    {
+      "path": "train/symbol=CYS.csv.gz",
+      "sha256": "b1491051be5453f1da1d40bdae4c147c82f52cc0b3a15c6292f0d9abc40fce87"
+    },
+    {
+      "path": "train/symbol=DBR.csv.gz",
+      "sha256": "95849b2ebb2199b1b63cefd878d2167b3de0b04b13a951b707ecdbcb0127826f"
+    },
+    {
+      "path": "train/symbol=DEXE.csv.gz",
+      "sha256": "88b9cd249bf6343ab7db8d8d0ebe7461f838837aeee04d64caea0d8ec4813461"
+    },
+    {
+      "path": "train/symbol=DIA.csv.gz",
+      "sha256": "21a0d753cc64ba323379dcc0e095bf9517d0a3ba70c11ec020b98f5bdf62b4f2"
+    },
+    {
+      "path": "train/symbol=DOS.csv.gz",
+      "sha256": "73e7bbd0166a55e0611fa171994562a94e223284b9ca01e3a3266cc65ab19925"
+    },
+    {
+      "path": "train/symbol=DRIFT.csv.gz",
+      "sha256": "c3fdbbfe1f8fe6ce0870598256253c2d89270e32f14246a707fadbac4a7d86c2"
+    },
+    {
+      "path": "train/symbol=DYDX.csv.gz",
+      "sha256": "f456678130e0d97adb3eb58f8244710444729e651432b6ca9a3b108a5d73d9b9"
+    },
+    {
+      "path": "train/symbol=EDGE.csv.gz",
+      "sha256": "a2d8d798c9af2ec892df083bdba314ab6cb14d7d39f67c4c34a3410c6a415844"
+    },
+    {
+      "path": "train/symbol=ENJ.csv.gz",
+      "sha256": "430ffbab0b8f8cdf89fb76d08def38116d1bd687662464dee4c0e2ccb1923eca"
+    },
+    {
+      "path": "train/symbol=EPIC.csv.gz",
+      "sha256": "78e012cdc359bf9d60a5084bd2df51d49a63ebfb7520b46f4fde312b4c27b563"
+    },
+    {
+      "path": "train/symbol=ERA.csv.gz",
+      "sha256": "fa22d69fa0ec0ded3dade0996a6e8d696f47a79714f0dbec87188a5a941137c0"
+    },
+    {
+      "path": "train/symbol=ESP.csv.gz",
+      "sha256": "1674614e5be9dc78708c7c96d6dc14f9985264fe7e8d3cf34ae7edcd685d2b4b"
+    },
+    {
+      "path": "train/symbol=ESPORTS.csv.gz",
+      "sha256": "0c192e12b98d3c4e31e2ea16e558718d4d299d553857ab759f0b676fc4c72b1f"
+    },
+    {
+      "path": "train/symbol=ETHFI.csv.gz",
+      "sha256": "b7e901f5bfdea02860af183fd738b8bc76c9c29daa29cce34ffa16b6c8e5cd6e"
+    },
+    {
+      "path": "train/symbol=EUL.csv.gz",
+      "sha256": "69292a281e935934fa176bd8a127b630e3372e776bd3a35cd6edc8228687fea6"
+    },
+    {
+      "path": "train/symbol=EVAA.csv.gz",
+      "sha256": "9df80f4facf3a11b9ddc4d3205e773fa421a3649ad4b11b23ac08e4c5fd780e9"
+    },
+    {
+      "path": "train/symbol=F.csv.gz",
+      "sha256": "cc6cfdb1d46ef04be4f96313989d49ae139f80b3131be0202feece7073f601d3"
+    },
+    {
+      "path": "train/symbol=FF.csv.gz",
+      "sha256": "49bcb1498de5d9aab15d3957181d1de665fa578ed76f60ed3ee558578f4b2ad1"
+    },
+    {
+      "path": "train/symbol=FIDA.csv.gz",
+      "sha256": "84eda18b87a2af304163d9e701d5246e5cf076aced67cd58e7b1a27835425088"
+    },
+    {
+      "path": "train/symbol=FIGHT.csv.gz",
+      "sha256": "8fb0015f4f2c76c0ea75a3651e2ae7c1508b87e333a42be7eec2be4d71d16937"
+    },
+    {
+      "path": "train/symbol=FLOCK.csv.gz",
+      "sha256": "f2dec5bbb8d3434456825089d90c1e1a4d486b48a2c96d84db8fb325fab9f1b5"
+    },
+    {
+      "path": "train/symbol=FLUID.csv.gz",
+      "sha256": "b0f8003020f036e8849cd7e88693eda378f26075888ca05c2a6ec61b854e3cdc"
+    },
+    {
+      "path": "train/symbol=FOGO.csv.gz",
+      "sha256": "f7e997c8a8e64ea1e3b275684368bad8c31692e48306e13ccb2730724dc060c3"
+    },
+    {
+      "path": "train/symbol=FOLKS.csv.gz",
+      "sha256": "e325a136092cd141a94527f2b98084b4cea45edc023f5d29817717943ba77506"
+    },
+    {
+      "path": "train/symbol=FORM.csv.gz",
+      "sha256": "0728193ce94a7173b2a25462561142860955d53813d1b4fdeb82bc19f87864d0"
+    },
+    {
+      "path": "train/symbol=FWDI.csv.gz",
+      "sha256": "8e877d3fa7f78798c78004997afc26a2595c7c48135071f2e1f522fd7a0e4d96"
+    },
+    {
+      "path": "train/symbol=GENIUS.csv.gz",
+      "sha256": "d74c599ebc3c317ccb996f405a92fd2a242cca4be0569b6c8559236cba36676b"
+    },
+    {
+      "path": "train/symbol=GRASS.csv.gz",
+      "sha256": "d98aef370b922f60408320f7992253a5eb8f2a6161840452d90320454d6c1d31"
+    },
+    {
+      "path": "train/symbol=GRIFFAIN.csv.gz",
+      "sha256": "e316f8f4c3917bf4aaa03c35d1353de601e08a861f4b1b570a22a83bc314c181"
+    },
+    {
+      "path": "train/symbol=GUN.csv.gz",
+      "sha256": "2d22edc086903982a13b1ae3fa0728cb07a49b117cff8fa88f57ef53f31b2446"
+    },
+    {
+      "path": "train/symbol=GWEI.csv.gz",
+      "sha256": "439483d22bac486c3342335f6b7cbc92f97fc24b6a1d5d629656c157a85b3c95"
+    },
+    {
+      "path": "train/symbol=H.csv.gz",
+      "sha256": "79c184c27e1edda713a69dfb9ef8653bca5069dbac3b61c856689446f9badb6d"
+    },
+    {
+      "path": "train/symbol=HANA.csv.gz",
+      "sha256": "b4be3f1b374d5e015fa055fec0ea6a5b1d8fa89d13bb3859c9d63dbf93168ac7"
+    },
+    {
+      "path": "train/symbol=HBAR.csv.gz",
+      "sha256": "eee3a434fcdab00b7530d496cd59f23173ab18a59b1f4fc5f9a7ca94b1d93232"
+    },
+    {
+      "path": "train/symbol=HEI.csv.gz",
+      "sha256": "86d734bba3b85d2ae101cc6a9dc85688988de11db6dbe2a02a6eb5d38ca04d54"
+    },
+    {
+      "path": "train/symbol=HEMI.csv.gz",
+      "sha256": "99ae94c4d3e8591f7a6c3951e6284891e0015296227459b90991764fea762785"
+    },
+    {
+      "path": "train/symbol=HIVE.csv.gz",
+      "sha256": "fd38caef103b52e514867e3fd583de6619d6e1fa89b995cf4c5c599cb5d8abf6"
+    },
+    {
+      "path": "train/symbol=HMSTR.csv.gz",
+      "sha256": "ea9235eb36ff4e6f4c47063b31a45510242fb2396e4031e358e74a82d5d7c451"
+    },
+    {
+      "path": "train/symbol=HNT.csv.gz",
+      "sha256": "0786f30737174977b578bcc016f27a20fd24386470d8d6ac783929e87f2a1a91"
+    },
+    {
+      "path": "train/symbol=HOME.csv.gz",
+      "sha256": "6c9706c835df3a2c8d20223fe42248986cecc6335587245f6ef92b0b31186bb4"
+    },
+    {
+      "path": "train/symbol=ICNT.csv.gz",
+      "sha256": "5ad7c49adac7b0a5909e7918b1f2deb4c034dc4509a0fa76bb5c423879d43333"
+    },
+    {
+      "path": "train/symbol=ID.csv.gz",
+      "sha256": "53ba918b433e2eedf88b676e5c404668a5e50c067f35dfa10f24847bce5aa422"
+    },
+    {
+      "path": "train/symbol=IN.csv.gz",
+      "sha256": "9682be9295af54507505b6745a126faee4da9041c2cd11dc6c6d71d1e36c5f43"
+    },
+    {
+      "path": "train/symbol=INIT.csv.gz",
+      "sha256": "d94f20991b49c620b85489f43414c09e1dd8f8f09903ee737615bd603c880439"
+    },
+    {
+      "path": "train/symbol=INTW.csv.gz",
+      "sha256": "519be4f1fad00052fefed4ed9e53aa71b2190df67c24a953f58b2f614471c231"
+    },
+    {
+      "path": "train/symbol=INX.csv.gz",
+      "sha256": "33599a790e6e2987fe55b91d1da025c6711372a3bfaeff69122189e43b467ba2"
+    },
+    {
+      "path": "train/symbol=IOTA.csv.gz",
+      "sha256": "30c9c3c06975aa0997c018e3e71665f5220452284292af21fd0273cf26bc5593"
+    },
+    {
+      "path": "train/symbol=JCT.csv.gz",
+      "sha256": "6bb1067b286266b96772e2fa5cda67f2cd4ad4b26b3cce3813aee51444d44751"
+    },
+    {
+      "path": "train/symbol=KAITO.csv.gz",
+      "sha256": "630ad9be32e61552b3bc95fd196815492a180e4572229a0368e09b92acfaa3b6"
+    },
+    {
+      "path": "train/symbol=KERNEL.csv.gz",
+      "sha256": "8735d694c22f3a7a72562ed2acd281098f4801258211fbd975ef7ba5bf748440"
+    },
+    {
+      "path": "train/symbol=LA.csv.gz",
+      "sha256": "edebbeefd8858f6c6503ceee00a34e0dd19823f236b1378a0eab197b96d765c4"
+    },
+    {
+      "path": "train/symbol=LAB.csv.gz",
+      "sha256": "8d11be925fa9464c812e20e4f3eb44e74b406422c9e0bcd798550994202ca501"
+    },
+    {
+      "path": "train/symbol=LIT.csv.gz",
+      "sha256": "40eeeccd17eb07d3ff09c840f8e128e54329b1981b5bedad64879b0de6bc9d99"
+    },
+    {
+      "path": "train/symbol=LONGXIA.csv.gz",
+      "sha256": "38074629387c809239b02679855690652f25032dd7a61caf463ca0836722544b"
+    },
+    {
+      "path": "train/symbol=LRC.csv.gz",
+      "sha256": "ea7ad2739e775d8532d7aa436786918f24cb4b74fb43c75032ad7a18ecc3febe"
+    },
+    {
+      "path": "train/symbol=LSK.csv.gz",
+      "sha256": "c30f56d7edfe05e6a74a292f6db746961b0e1ec9613b2492ff91993bad1fa434"
+    },
+    {
+      "path": "train/symbol=LUMIA.csv.gz",
+      "sha256": "9043d2b673b2efebe34a1e9379969a696faaf92ac8f0fd6ef4b6cd8817d19b9f"
+    },
+    {
+      "path": "train/symbol=LYN.csv.gz",
+      "sha256": "dfec078ec00014ab102254592e105dd02c13b1fb64a69624e75aed99111105c3"
+    },
+    {
+      "path": "train/symbol=M.csv.gz",
+      "sha256": "41f98617d3cce4317d4b53abb57c86e4e963d05a2f567efd79d745f33262082d"
+    },
+    {
+      "path": "train/symbol=MAGIC.csv.gz",
+      "sha256": "a0da7122fe9bfc14c278c3f447322c00928889500f0f07926729663cb2830289"
+    },
+    {
+      "path": "train/symbol=MAGMA.csv.gz",
+      "sha256": "eb3e0b9e178a717ce83976edf7d0ed72181ecd5d1b38ddac8fa1825d0bd9738b"
+    },
+    {
+      "path": "train/symbol=MANTA.csv.gz",
+      "sha256": "5146590da6f9fbdeebcbf87f06ceddfd734c14b3f73f8ddfee6058ffdd143cd8"
+    },
+    {
+      "path": "train/symbol=MARSCOIN.csv.gz",
+      "sha256": "39ad249b92e6f928a931118e2cc4ebbccb354951389a91c76c4193df4e1c408c"
+    },
+    {
+      "path": "train/symbol=MEGA.csv.gz",
+      "sha256": "82a9b3560de5714920f24384773e786b469953cb6dc61fa37abc077a4002e7ea"
+    },
+    {
+      "path": "train/symbol=MET.csv.gz",
+      "sha256": "fff6c4469d38956977ae51c14b8398605447a8d3a8c8e6a0373fe63773982593"
+    },
+    {
+      "path": "train/symbol=MINA.csv.gz",
+      "sha256": "dea3a585dbbfb6a599f73f530371b1c445e7918b1814f97bdf05d93df66630b0"
+    },
+    {
+      "path": "train/symbol=MIRA.csv.gz",
+      "sha256": "9902d6eb9eafdd1afd99c1aee91b73e2630ac75bc2b3d1663cd9613df8641943"
+    },
+    {
+      "path": "train/symbol=MON.csv.gz",
+      "sha256": "951f6040bf4dca32701dd7d2855e208f0319056047a27675a9fa1f1e8c12ea67"
+    },
+    {
+      "path": "train/symbol=MOVE.csv.gz",
+      "sha256": "94d2d7edc21deae5fb9c6a5f8d03625ad18f530e6d05ef5f5cdac91b321fdd09"
+    },
+    {
+      "path": "train/symbol=MOVR.csv.gz",
+      "sha256": "842d85e609a2cf6d2fe379534e2202ed0f666f84a0288799b70b63fffeb4c39e"
+    },
+    {
+      "path": "train/symbol=MUBARAK.csv.gz",
+      "sha256": "0764e8fc399c47e121335183254febf94ca41982fd45914f82ea865cce5e62cf"
+    },
+    {
+      "path": "train/symbol=MYX.csv.gz",
+      "sha256": "192ba4bcc2c39e20655dfb71e5260aa4c6b73fe65dc748af12e8077fd97e94f7"
+    },
+    {
+      "path": "train/symbol=NEAR.csv.gz",
+      "sha256": "a0c7c5f6630a1d9e0a228c8b4a70699081b4defc7fc1cc17d2257aed2e672b86"
+    },
+    {
+      "path": "train/symbol=NIGHT.csv.gz",
+      "sha256": "73f6b4c17e31a98dd85719befeb07d46bdcf340f2010e748b1bdef1c2a7bce36"
+    },
+    {
+      "path": "train/symbol=NIL.csv.gz",
+      "sha256": "27435b7c9efd1fddda1136e965b6c67de7cfc30d3058dea92468746c960d1f16"
+    },
+    {
+      "path": "train/symbol=NMR.csv.gz",
+      "sha256": "ff9dc76e6425deb3670a66be5f14271c818896814e486c03e18b8db8b6d10a3e"
+    },
+    {
+      "path": "train/symbol=NOM.csv.gz",
+      "sha256": "b12525a3cf29d4552e427dcc510f304fb05944fe130000cede55473c606ae1f2"
+    },
+    {
+      "path": "train/symbol=O.csv.gz",
+      "sha256": "db7f31f1af5bc4949b6c770f3d4b3efcd3747088d1977af70dd08dd99999c6d4"
+    },
+    {
+      "path": "train/symbol=OGN.csv.gz",
+      "sha256": "4e11acaaa636f8dd5529b557c248eb0a02d06b2fbf91dbfa223fe94f951d0a9b"
+    },
+    {
+      "path": "train/symbol=OPG.csv.gz",
+      "sha256": "bf36b091090e9dc4c2c0a843d1e8982e1f3cf160f9065077357fed683f543346"
+    },
+    {
+      "path": "train/symbol=OPN.csv.gz",
+      "sha256": "02a8fe0d120337874e32d1d3e30455bbe996aa997b07f2e3f8da592bfb3f4a6e"
+    },
+    {
+      "path": "train/symbol=ORCA.csv.gz",
+      "sha256": "dffa20bc6c3edfce7630881faa7918ff7091edb3dfdaa76953cc067c25581a26"
+    },
+    {
+      "path": "train/symbol=PENGSTOCK.csv.gz",
+      "sha256": "8aa16ca8e8ce7f730269819568288cee5d85b0f4d8d2db87822f16c9cd6c9146"
+    },
+    {
+      "path": "train/symbol=PHA.csv.gz",
+      "sha256": "4f1244b7e081bc0a6ddca50cd1dbbc859d13b8e52b01f76526912db0ccaa4c97"
+    },
+    {
+      "path": "train/symbol=PIEVERSE.csv.gz",
+      "sha256": "463513a9bb3317fc33c538257ffa26f4a3f96c91fcb4127231b44a79ebced729"
+    },
+    {
+      "path": "train/symbol=PIPPIN.csv.gz",
+      "sha256": "2a190ff0cf48060d2e21b80628e137a64001eede0365f49d84d0bc153e6445c1"
+    },
+    {
+      "path": "train/symbol=PLAYSOUT.csv.gz",
+      "sha256": "87f0782b70f431bd6f7c6a173f9391e03a425ba4a1b082afb87f53e3d29b6df7"
+    },
+    {
+      "path": "train/symbol=PONS.csv.gz",
+      "sha256": "6733d9d83dff11115cb5af5e20561f5fdd16733c769a559267c3232bec074c24"
+    },
+    {
+      "path": "train/symbol=PORTAL.csv.gz",
+      "sha256": "5071272e624a7a8c44613cf9ca06e011125d9aabce27d29aa8f1c090b7519cc5"
+    },
+    {
+      "path": "train/symbol=POWER.csv.gz",
+      "sha256": "f22e480a3afbba8bb6641549a403f95ef19f1a91954531f5ba164f51928f053b"
+    },
+    {
+      "path": "train/symbol=PRL.csv.gz",
+      "sha256": "be214f1dc1f06935b7d9495f8032c9025e5d6ee4e3b8414e060c91fa79aca9ba"
+    },
+    {
+      "path": "train/symbol=PTB.csv.gz",
+      "sha256": "90227ef16078fd86fd3d98554aabb983a3377e212f846adbef64afaf10cf1155"
+    },
+    {
+      "path": "train/symbol=PUFFER.csv.gz",
+      "sha256": "0be95ed3fc1d9de8d19fecaefb7e6b21d4c6a5458e85ec1a07a1b27dee78b895"
+    },
+    {
+      "path": "train/symbol=PUMPFUN.csv.gz",
+      "sha256": "0003a0164dbafd6872ebecc77afb7101203fadb450541ab164dc33a03ae7015f"
+    },
+    {
+      "path": "train/symbol=PYTH.csv.gz",
+      "sha256": "99afe00dd4c85f857167b4316e994292590f082caee41d159d72b908c14ab6da"
+    },
+    {
+      "path": "train/symbol=Q.csv.gz",
+      "sha256": "5a1ae31dfd16d42eb19fc9e2c94ad19e9fbd02366b22d686ed1906bac5dc36dd"
+    },
+    {
+      "path": "train/symbol=QNT.csv.gz",
+      "sha256": "ea9b069bceb55e62f27899af8f5711f6003b4d600bc0c2fcf695ad37630ed435"
+    },
+    {
+      "path": "train/symbol=RARE.csv.gz",
+      "sha256": "1f6b7773a2e15b2f5600b3bf5a90391209b2e28755b0ac6b201fd5eec1adce67"
+    },
+    {
+      "path": "train/symbol=RAVE.csv.gz",
+      "sha256": "61375a43089b78ad6fd4ea24177fa53cef6abab7e7203ba80138b67195c1716f"
+    },
+    {
+      "path": "train/symbol=RAYDIUM.csv.gz",
+      "sha256": "81754d0bca3a8831a855be287da7b894618048b68f3bc9b013c4e1075ea61023"
+    },
+    {
+      "path": "train/symbol=RESOLV.csv.gz",
+      "sha256": "cfe381c0637aede2565e26dd5bcaee2691ca3aaf67eb9c5e0615bd8d07522ef8"
+    },
+    {
+      "path": "train/symbol=REZ.csv.gz",
+      "sha256": "0405c1d6201773bab075a1fc674dbb1885c916d2ad3b517eb7af940313fb23b5"
+    },
+    {
+      "path": "train/symbol=RLC.csv.gz",
+      "sha256": "b31335d9f59df4b9fb35ebf21ec8ffad4e6ced2d2eb37e30db842bcbb3b643da"
+    },
+    {
+      "path": "train/symbol=ROBO.csv.gz",
+      "sha256": "49e5507dc38ea051eed7f21685756c7850121afcc7550fe799322fdc16a4837d"
+    },
+    {
+      "path": "train/symbol=RVN.csv.gz",
+      "sha256": "c593c365ac5c28260751c071dff031e84309338d14b60e3791f96759255d47c9"
+    },
+    {
+      "path": "train/symbol=S.csv.gz",
+      "sha256": "0650214e1d61a3a7c4d90ac153fc4cd558c106c88642db84834ac1193be70efb"
+    },
+    {
+      "path": "train/symbol=SAFE.csv.gz",
+      "sha256": "33a09132846e5cb7b0e59bced943c033091258292832753eca4f8763d5111560"
+    },
+    {
+      "path": "train/symbol=SAGA.csv.gz",
+      "sha256": "d5cb405bafb5ee52fee2d9f29dbdb3358f261591450342f28bb02c8f09c7b006"
+    },
+    {
+      "path": "train/symbol=SAND.csv.gz",
+      "sha256": "56e67114aa943b779d52ae84d4fd73ef751939fb34262314254710161990e73c"
+    },
+    {
+      "path": "train/symbol=SENT.csv.gz",
+      "sha256": "aaa90ddc327c1ecec92d1405a558030b8c502643ae3b9361dfc303f290fb592c"
+    },
+    {
+      "path": "train/symbol=SIREN.csv.gz",
+      "sha256": "86e68d71da717bb6681e78787d4f5f4efa72f22bc3d5a83cf030b0e1f92aabfa"
+    },
+    {
+      "path": "train/symbol=SKL.csv.gz",
+      "sha256": "2b239b77c141469f7c2dbb0bf3fa592c2cfc91a5ef71e39ef29140719ff8e530"
+    },
+    {
+      "path": "train/symbol=SKYAI1.csv.gz",
+      "sha256": "04af0252724434aa5c65d7a50179b89ad719f772d185725c4546bb1608c19d44"
+    },
+    {
+      "path": "train/symbol=SLX.csv.gz",
+      "sha256": "d9affc955ce1b4208b0a26a09585a995db8c0715ad7773391fc1287905e529b5"
+    },
+    {
+      "path": "train/symbol=SNT.csv.gz",
+      "sha256": "ba309945c3f00af253c8fe93c3a3640cb1e7ab38257da4151ff7b224ce961ba2"
+    },
+    {
+      "path": "train/symbol=SNXX.csv.gz",
+      "sha256": "da1d88de6735e496a9bc1e2b0a0220c3e151cd3d971c25952a5223f945495578"
+    },
+    {
+      "path": "train/symbol=SOON.csv.gz",
+      "sha256": "06afc36bd0c4d4075f30850afd3ec2ae5ec09b329eb95b16eef93f95e26c2a6f"
+    },
+    {
+      "path": "train/symbol=SOSO.csv.gz",
+      "sha256": "bba59ced444c960310c97cc986e3c0e4fd05bf0a577fdaaa6ea228bfdd843521"
+    },
+    {
+      "path": "train/symbol=SOXS.csv.gz",
+      "sha256": "eef432c0455663a7421ac832107c5ce16663099c9222bce46c5d6152193bb830"
+    },
+    {
+      "path": "train/symbol=SPORTFUN.csv.gz",
+      "sha256": "2d01ee8cd24ff1d887eef8155ee019edcf130dc5508e86bde68e13505eec672a"
+    },
+    {
+      "path": "train/symbol=STEEM.csv.gz",
+      "sha256": "3ae1f478d2a5d143f382c8fe4a3b814a0bbdb9708dada2083d866479160f2e7a"
+    },
+    {
+      "path": "train/symbol=STG.csv.gz",
+      "sha256": "d68c8695bb0cf8749094a525d8c5a671bae8acfd38131036563082db6230d0d5"
+    },
+    {
+      "path": "train/symbol=STONK.csv.gz",
+      "sha256": "43d7245781fde0387b0092b7a9cc04ea4ea090db5ee12fd2130099f70b66b4f2"
+    },
+    {
+      "path": "train/symbol=STORJ.csv.gz",
+      "sha256": "2f8bac72bf7131cf265ee884acffb0822c6056f4332f1d8642780a372f1756bf"
+    },
+    {
+      "path": "train/symbol=STRK.csv.gz",
+      "sha256": "e46ae4137506c665dc32bc60e33239a821a4f3bf32140824b02f3518c342b4ef"
+    },
+    {
+      "path": "train/symbol=STX.csv.gz",
+      "sha256": "c41597e3857e77e333ad1bda512a31f214ec179dca347f8bc05deca17b0e2782"
+    },
+    {
+      "path": "train/symbol=SUPER.csv.gz",
+      "sha256": "5c956d8ca7eab9b22a1bdc145875ebbe05d01648ffbb98d4409bedb249bb990c"
+    },
+    {
+      "path": "train/symbol=SXT.csv.gz",
+      "sha256": "479fe7e3e41e73e09126bf153b7b045a587b915ce6184f00dcddc988e6b2d86b"
+    },
+    {
+      "path": "train/symbol=T.csv.gz",
+      "sha256": "c603d4f6c5b53588e356703b6e66d86ad2afd4936a4549f330c1cb76c4b85fbd"
+    },
+    {
+      "path": "train/symbol=TA.csv.gz",
+      "sha256": "a6ee38df47ba7a9f3706abfa4f3e13f9161c0ab857dbb9d2b5c5f5d3229f6c12"
+    },
+    {
+      "path": "train/symbol=TAC.csv.gz",
+      "sha256": "556efcf398093ecc5f9a11ae5fb9a45a4c321bcad25d457c0a3b2a08853737fd"
+    },
+    {
+      "path": "train/symbol=TAIKO.csv.gz",
+      "sha256": "aef29b5c1a6460edeb5f0dc4c94a24828f82509a48364c0c0288341f4f930fcc"
+    },
+    {
+      "path": "train/symbol=TIA.csv.gz",
+      "sha256": "f9e3e383be2bdd6c45f70feb2c610dff4cb729b86bcbcb136133f241debdd8b7"
+    },
+    {
+      "path": "train/symbol=TLM.csv.gz",
+      "sha256": "27a83bca1234a317a52f445762b8040302124c1ecb1d4634b14e86e9b579530a"
+    },
+    {
+      "path": "train/symbol=TMX.csv.gz",
+      "sha256": "41257102ba1f0ae3a61d2b29180c1138d1558c51dc6486b9b0cf7326f3af97c3"
+    },
+    {
+      "path": "train/symbol=TNSR.csv.gz",
+      "sha256": "11048a1e62c60de2bb9d7f58f34b09e93e2277ece3a1dd2a332f2ec2a65e390b"
+    },
+    {
+      "path": "train/symbol=TRB.csv.gz",
+      "sha256": "ab5b5b66d6d989aa1ddf9bd291788c6ce12033e793034cf5538d804b7c84e200"
+    },
+    {
+      "path": "train/symbol=TRIA.csv.gz",
+      "sha256": "18e1b6d432d246e4a18e186c42b8f08607049eee7212d87bf2000e4d2c014f71"
+    },
+    {
+      "path": "train/symbol=TRUTH.csv.gz",
+      "sha256": "82de38ae5a018268068cc58da1606fab46c62f8f64f8eccdf75b7c8c416c545c"
+    },
+    {
+      "path": "train/symbol=UAI.csv.gz",
+      "sha256": "146ab899ec99fa4d546fa58c7a4d7c02a6426075d5be2bc08d81cb947eb291d2"
+    },
+    {
+      "path": "train/symbol=UB.csv.gz",
+      "sha256": "d6996966a3749d4dce591674f14742195a80f00e17bd73de60ee680bb92180ad"
+    },
+    {
+      "path": "train/symbol=UNI.csv.gz",
+      "sha256": "e415e908894f69ecffccd70fc18350fa572b75e716eb3b6fbafcd1be6147efcb"
+    },
+    {
+      "path": "train/symbol=US.csv.gz",
+      "sha256": "cf3eaa07fb62c330a123868f2e1de5791ad49c9e42c5c71aff06d962b04af95a"
+    },
+    {
+      "path": "train/symbol=USELESS.csv.gz",
+      "sha256": "83c554abfcb951e835983b18786495af3159a48842ba424e92a2d2766e4208f2"
+    },
+    {
+      "path": "train/symbol=VELVET.csv.gz",
+      "sha256": "4feec6abb6d82ce14b9470e903aa589f415a0f0687649cf5506be248b214e6bc"
+    },
+    {
+      "path": "train/symbol=W.csv.gz",
+      "sha256": "d885cb6d9e1bb017ed9ab73593c44ea1ca6edb3b0f12f15e400b0eec5479fac7"
+    },
+    {
+      "path": "train/symbol=WAXP.csv.gz",
+      "sha256": "75fb5427c25216179e3f306ef9c139ef7f79c58589b7341ac0a397aa516a18f0"
+    },
+    {
+      "path": "train/symbol=WLD.csv.gz",
+      "sha256": "edb80c6e08ca5b176212ed75ffa7f7ff2abc0312566d9288523ba7cd45d8e3fb"
+    },
+    {
+      "path": "train/symbol=WLFI.csv.gz",
+      "sha256": "2c2177c8735bade547d9908e5ee448ab1608714efcde4b4927eaf5cea0787b0a"
+    },
+    {
+      "path": "train/symbol=XAI.csv.gz",
+      "sha256": "d157c333a43ed3c9155c17a010726f14cd149d3fb6d71570e8c5ecc022abbf6c"
+    },
+    {
+      "path": "train/symbol=XLM.csv.gz",
+      "sha256": "b71f7bad529b5e10deba37e2faf5051a93373e660088b48fbd0b758ac0156810"
+    },
+    {
+      "path": "train/symbol=XNY.csv.gz",
+      "sha256": "a8775e8f137c01514317c36c4c7a001de1ebc67ac4fe69e872342454e3cd1f93"
+    },
+    {
+      "path": "train/symbol=ZAMA.csv.gz",
+      "sha256": "9f42c3f0703ad7ae800a07f5e382130534a950b1cd7df6998dbef1761b8f3cff"
+    },
+    {
+      "path": "train/symbol=ZBCN.csv.gz",
+      "sha256": "f6f979bf96a6e4d660eed976af76bfb075c871b66c80b20cdbe558dcd7c8d52f"
+    },
+    {
+      "path": "train/symbol=ZEC.csv.gz",
+      "sha256": "f558ead4471eeb5da1bd84845899b9cf129003b7e8f3075a3829d760c0a5ba81"
+    },
+    {
+      "path": "train/symbol=ZEREBRO.csv.gz",
+      "sha256": "d8ede950c455299146782b5fb6828ba91be0952b5a04307f4c1fb02d05d844f3"
+    },
+    {
+      "path": "train/symbol=ZETA.csv.gz",
+      "sha256": "a88ecf194949bed2800da78d427a3a491ba1cdbfb81c200640236e06d30c5a74"
+    },
+    {
+      "path": "train/symbol=ZHIPU.csv.gz",
+      "sha256": "b958dccc048838e9f94722a2a4ff5cf46b2f0955138d027cf499f719c93b437f"
+    },
+    {
+      "path": "train/symbol=ZKC.csv.gz",
+      "sha256": "9b176cc7a8182e0c022564a5263ec32731eca758cf9cddbe1cb4b433d3722e28"
+    },
+    {
+      "path": "train/symbol=ZRO.csv.gz",
+      "sha256": "b5eaac199ee905a0e5d8090e205be2409651a188158c704e8127774a9c6676ee"
+    }
+  ],
+  "note": "Train window count and rounded thresholds match saved notebook; original arrays not archived for key-by-key comparison."
+}

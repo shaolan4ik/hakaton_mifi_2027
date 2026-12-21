@@ -1,0 +1,19 @@
+# Python 3.12.10. Shared dependencies for data preparation, training, inference and charts.
+# Direct dependencies, not a transitive lock. Platform selects the Torch wheel.
+# Keep the numerical versions used to verify the frozen models.
+torch==2.9.1
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+lightgbm==4.6.0
+catboost==1.2.10
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pyarrow==21.0.0
+jupyterlab==4.6.6
+nbconvert==7.17.2
+ipykernel==7.4.0
+requests==2.32.5
+filelock==4.6.1
+streamlit==1.51.0
+altair==5.5.0

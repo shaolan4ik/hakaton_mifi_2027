@@ -1,0 +1,4 @@
+{
+    "method": "hysteresis",
+    "parameter": 0.2
+}

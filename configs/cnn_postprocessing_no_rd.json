@@ -1,0 +1,4 @@
+{
+    "method": "ema",
+    "parameter": 0.5
+}

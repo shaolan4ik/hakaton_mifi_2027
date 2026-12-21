@@ -1,0 +1,320 @@
+{
+  "schema_version": "marketscreener-feature-schema-v1",
+  "description": "Feature contract for the default LightGBM model and the CNN65 bundle retained for historical evaluation.",
+  "timeframe": "1m",
+  "window": {
+    "steps": 64,
+    "ordering": "oldest_to_newest",
+    "timestamp_unit": "Unix milliseconds UTC",
+    "timestamp_meaning": "bar opening time",
+    "step_ms": 60000,
+    "end_minus_start_ms": 3780000,
+    "closed_bar_available_at": "bar opening timestamp + 60000 ms; nominal convention, not delivery guarantee"
+  },
+  "transport": {
+    "contract_version": "model-window-64x6-v1",
+    "feature_columns": [
+      "rd_value",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "shape": [
+      64,
+      6
+    ],
+    "symbol": "one symbol per item; internal predictor receives symbol on every candle",
+    "timestamp_source": "Use explicit row timestamps when supplied. Otherwise the adapter reconstructs the minute grid from window bounds only when allow_inferred_timestamps is enabled. Reconstruction assumes READY continuity.",
+    "constraints": [
+      "READY only; pointsCollected=expectedPoints=64",
+      "All 64x6 values numeric and finite, including compatibility RD",
+      "OHLC positive; low <= min(open,close) <= max(open,close) <= high; volume >= 0",
+      "Minute-aligned consecutive timestamps; no invented price bars"
+    ],
+    "implementation": "src/transport/marketscreener.py",
+    "default_runtime_config": "configs/marketscreener-trained.json",
+    "allow_inferred_timestamps_by_default": true
+  },
+  "target": {
+    "task": "direction-state, not turn detection",
+    "label_variant": "E",
+    "label_alignment": "target_row",
+    "class_values": [
+      -1,
+      0,
+      1
+    ],
+    "class_names": [
+      "SELL_HOLD",
+      "NEUTRAL",
+      "BUY_HOLD"
+    ],
+    "last_input_open_timestamp": "e",
+    "target_timestamp": "e + 60000",
+    "label_horizon_bars": 10,
+    "label_available_at": "target_timestamp + 11*60000 = e + 12*60000",
+    "future_usage": "Future bars are only historical target/eligibility information; never feature inputs.",
+    "definition": "configs/variant_e.json",
+    "definition_sha256": "05fdde929437bf364b9ed1667817929094aaa70a73c293474c7d4a2076edc1d3",
+    "published_definition": "manifests/label-definition.json"
+  },
+  "excluded_model_inputs": [
+    "rd_value",
+    "signal_barrier",
+    "label",
+    "is_labeled",
+    "r_fwd_pct",
+    "path_agree",
+    "mae_pct",
+    "deadband_pct",
+    "label_available_at",
+    "available_after_bars",
+    "rating"
+  ],
+  "routing_only": [
+    "symbol",
+    "timestamp"
+  ],
+  "models": {
+    "lightgbm-12-local-run-v2": {
+      "bundle_directory": "deployment/lightgbm",
+      "extractor": "deployment/lightgbm/features_final.py",
+      "adapter": "src/models/predictLightGBM.py",
+      "raw_columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "model_input_shape": [
+        1,
+        12
+      ],
+      "dtype": "float32",
+      "intermediate_dtype": "float64",
+      "epsilon": 1e-12,
+      "feature_order": [
+        "std_60",
+        "mean_close_rel_64",
+        "std_15",
+        "max_runup_64",
+        "r1",
+        "sign_changes_60",
+        "mean_body_5",
+        "kurt_60",
+        "mean_range_15",
+        "dist_low_30",
+        "r63",
+        "slope_norm_64"
+      ],
+      "features": [
+        {
+          "index": 0,
+          "name": "std_60",
+          "formula": "Sample standard deviation of r1 over the last 60 returns (ddof=1, min_periods=60).",
+          "minimum_prices_or_bars": 61,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 1,
+          "name": "mean_close_rel_64",
+          "formula": "mean(C[0:64]) / (C[63] + eps) - 1.",
+          "minimum_prices_or_bars": 64,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 2,
+          "name": "std_15",
+          "formula": "Sample standard deviation of r1 over the last 15 returns (ddof=1, min_periods=15).",
+          "minimum_prices_or_bars": 16,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 3,
+          "name": "max_runup_64",
+          "formula": "max_i ((C[i] - min(C[0:i+1])) / (min(C[0:i+1]) + eps)), i=0..63.",
+          "minimum_prices_or_bars": 64,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 4,
+          "name": "r1",
+          "formula": "log(C[63]+eps) - log(C[62]+eps).",
+          "minimum_prices_or_bars": 2,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 5,
+          "name": "sign_changes_60",
+          "formula": "Mean of 60 strict sign-flip indicators (r1[i] * r1[i-1] < 0); zero returns are not flips.",
+          "minimum_prices_or_bars": 62,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 6,
+          "name": "mean_body_5",
+          "formula": "Mean of (C[i]-O[i])/(O[i]+eps) over the last 5 bars.",
+          "minimum_prices_or_bars": 5,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 7,
+          "name": "kurt_60",
+          "formula": "pandas rolling(60,min_periods=60).kurt() of r1: unbiased Fisher excess kurtosis; undefined result filled with 0.",
+          "minimum_prices_or_bars": 61,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 8,
+          "name": "mean_range_15",
+          "formula": "Mean of (H[i]-L[i])/(C[i]+eps) over the last 15 bars.",
+          "minimum_prices_or_bars": 15,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 9,
+          "name": "dist_low_30",
+          "formula": "(C[63] - min(L[34:64]))/(C[63]+eps).",
+          "minimum_prices_or_bars": 30,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 10,
+          "name": "r63",
+          "formula": "log(C[63]+eps) - log(C[0]+eps).",
+          "minimum_prices_or_bars": 64,
+          "unit": "dimensionless"
+        },
+        {
+          "index": 11,
+          "name": "slope_norm_64",
+          "formula": "OLS slope of C versus i=0..63, with intercept; slope * 64 / (C[63]+eps).",
+          "minimum_prices_or_bars": 64,
+          "unit": "dimensionless"
+        }
+      ],
+      "notation": "C/O/H/L are close/open/high/low of the ordered 64-bar window; i=0..63; eps=1e-12; r1[i]=log(C[i]+eps)-log(C[i-1]+eps).",
+      "normalization": "No separate scaler. Relative/rolling engineered features are built inside the window.",
+      "auxiliary_columns": "volume and timestamp are required by the original 43-feature intermediate builder; none of the selected 12 features uses volume or calendar time as a learned input.",
+      "missing_values": "No interpolation. For selected kurt_60 only, undefined rolling kurtosis is filled with 0 by the original builder. Nonfinite final vectors are rejected.",
+      "new_symbol": "Eligible immediately after one valid 64-bar window; no per-symbol calibration.",
+      "postprocessing": {
+        "method": "none",
+        "class_selection": "argmax(probabilities) mapped through [-1,0,1]"
+      }
+    },
+    "cnn65-no-rd-relative-v1": {
+      "bundle_directory": "deployment/cnn65/no_rd",
+      "extractor": "src/features/normalizationCNN.py",
+      "adapter": "src/models/predictCNN.py",
+      "feature_order": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "model_input_shape": [
+        1,
+        5,
+        64
+      ],
+      "raw_window_shape": [
+        64,
+        5
+      ],
+      "dtype": "float32",
+      "intermediate_dtype": "float64",
+      "normalization": {
+        "mode": "relative_robust",
+        "scope": "per_symbol",
+        "scaler_path": "deployment/cnn65/no_rd/normalization.json",
+        "train_symbols": 232,
+        "epsilon": 1e-08,
+        "window_price_anchor": "p[0]=open[0]; p[i]=close[i-1] for i>0; reset at every inference window start.",
+        "price_transform": "For each i and channel open/high/low/close: channel[i]/p[i]-1.",
+        "volume_transform": "log1p(volume[i]).",
+        "scaling": "(prepared_channel - saved median[channel]) / saved scale[channel].",
+        "fit_policy": "Per-symbol train series only; price anchor resets at the first row and at observed time gaps. np.quantile with default linear interpolation gives Q25,median,Q75.",
+        "scale_fallback": "IQR=Q75-Q25. If IQR<=1e-8, scale=abs(median) if abs(median)>1e-8 else 1.",
+        "known_symbols": "Use immutable saved train coefficients; no fit on val/test.",
+        "new_symbols": "Live worker collects exactly 1440 consecutive observed closed bars, freezes coefficients in a separate database namespace, then waits for a later window. Evaluation excludes unknown symbols instead of fitting test."
+      },
+      "postprocessing": {
+        "method": "none",
+        "class_selection": "softmax then argmax in [-1,0,1]"
+      },
+      "layout": "Feature-major: float32 contiguous tensor B,C,W. No RD or LightGBM engineered features supplied."
+    }
+  },
+  "online_unavailable": {
+    "WARMUP": "Source not ready/open last bar or missing calibration for CNN; no current direction.",
+    "STALE": "Last input opening timestamp is older than 15 minutes at the live evaluation time.",
+    "ERROR": "Invalid contract, schema, model/state failure; no current direction.",
+    "DUPLICATE": "Previously processed bundle/symbol/timeframe/window end; does not create a new prediction."
+  },
+  "output": {
+    "internal_version": "direction-result-v1",
+    "mapping": {
+      "-1": "SELL_HOLD",
+      "0": "NEUTRAL",
+      "1": "BUY_HOLD"
+    },
+    "probability_order": [
+      -1,
+      0,
+      1
+    ],
+    "confidence": "Probability of the selected class, not a calibrated guarantee.",
+    "postprocessing": "none for both evaluated models",
+    "official_external_contract": "Not established by these files; the implemented output is versioned internal output."
+  },
+  "sources": [
+    {
+      "path": "deployment/lightgbm/features_final.py",
+      "sha256": "e32f18b63bbad5ffd4f3ec0176c47cc051c7987f5dcab2f723ad2839af18902d",
+      "bytes": 10292
+    },
+    {
+      "path": "deployment/lightgbm/FEATURE_COLS_FINAL.json",
+      "sha256": "e9a4d3e10590936f50349ff0f3c272208682d4f1a78c66cbfa4ea1d4103375aa",
+      "bytes": 203
+    },
+    {
+      "path": "src/models/predictLightGBM.py",
+      "sha256": "c3634b5198d673aeeb6c93118af6c8fb0bc0f3ec4a588ee0b3b83ae3bab10b38",
+      "bytes": 3763
+    },
+    {
+      "path": "src/models/predictCNN.py",
+      "sha256": "11888b079e2a9f3287b450ca7cc48d92c9f2e76c60371ce53e70313488d24096",
+      "bytes": 21331
+    },
+    {
+      "path": "src/features/normalizationCNN.py",
+      "sha256": "68773b4a56c392af13eda24052a61a38c4d2663263dbe7d8c87ade69df3198ed",
+      "bytes": 7469
+    },
+    {
+      "path": "src/transport/marketscreener.py",
+      "sha256": "f812edf732e315bce0c5db5f6a5c08c6901b7a176ca752471d25188b6d88303a",
+      "bytes": 8478
+    },
+    {
+      "path": "src/service/worker.py",
+      "sha256": "fd20539add9162c99e2dc0d742096f2aae9ed3ee4a4b3df9828a8bb945032a59",
+      "bytes": 22601
+    }
+  ],
+  "parity_evidence": {
+    "report": "reports/comparison-test/comparison.json",
+    "windows_checked": 681,
+    "max_lightgbm_feature_difference": 0.0,
+    "max_probability_difference": 1.1920928955078125e-07,
+    "coverage": "First/middle/last shared window per evaluated symbol, not an exhaustive comparison of every feature vector."
+  }
+}

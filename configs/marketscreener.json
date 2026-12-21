@@ -1,0 +1,34 @@
+{
+    "api_url": "https://ms.2eng.ru/api/ml/ds/feature-windows",
+    "model_dir": "deployment/cnn65/no_rd",
+    "models": [
+        {
+            "label": "CNN65 без RD",
+            "directory": "deployment/cnn65/no_rd"
+        },
+        {
+            "label": "CNN65 с RD (эксперимент)",
+            "directory": "deployment/cnn65/rd"
+        },
+        {
+            "label": "CNN без RD (EMA 0.5)",
+            "directory": "deployment/cnn/no_rd"
+        },
+        {
+            "label": "CNN с RD (hysteresis 0.2, эксперимент)",
+            "directory": "deployment/cnn/rd"
+        },
+        {
+            "label": "LightGBM",
+            "type": "lightgbm",
+            "directory": "deployment/lightgbm"
+        }
+    ],
+    "database": "runtime/live.sqlite3",
+    "replay_database": "runtime/replay.sqlite3",
+    "output": "runtime/latest.json",
+    "replay_output": "runtime/replay-latest.json",
+    "poll_seconds": 30,
+    "allow_inferred_timestamps": true,
+    "cpu_threads": 1
+}

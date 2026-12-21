@@ -1,0 +1,13 @@
+{
+  "model_name": "LightGBM",
+  "model_version": "lgb-12-local-run-v2",
+  "window_size": 64,
+  "forecast_horizon": 1,
+  "class_values": [
+    -1,
+    0,
+    1
+  ],
+  "label_alignment": "target_row",
+  "use_rd": false
+}

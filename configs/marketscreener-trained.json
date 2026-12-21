@@ -1,0 +1,18 @@
+{
+  "api_url": "https://ms.2eng.ru/api/ml/ds/feature-windows",
+  "model_dir": "deployment/lightgbm",
+  "models": [
+    {
+      "label": "LightGBM",
+      "type": "lightgbm",
+      "directory": "deployment/lightgbm"
+    }
+  ],
+  "database": "runtime/lightgbm-live.sqlite3",
+  "replay_database": "runtime/lightgbm-replay.sqlite3",
+  "output": "runtime/lightgbm-latest.json",
+  "replay_output": "runtime/lightgbm-replay-latest.json",
+  "poll_seconds": 60,
+  "allow_inferred_timestamps": true,
+  "cpu_threads": 1
+}

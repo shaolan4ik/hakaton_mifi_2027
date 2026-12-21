@@ -1,0 +1,52 @@
+{
+    "model_name": "cnn65",
+    "model_version": "v1",
+    "split_config": "configs/split_config.json",
+    "data_dir": "data/labels/variant_e",
+    "artifacts_dir": "artifacts",
+    "window_size": 64,
+    "forecast_horizon": 1,
+    "label_horizon": 10,
+    "use_rd": true,
+    "class_values": [
+        -1,
+        0,
+        1
+    ],
+    "train_stride": 1,
+    "val_stride": 1,
+    "test_stride": 1,
+    "normalization": {
+        "mode": "relative_robust",
+        "scope": "per_symbol",
+        "epsilon": 1e-08,
+        "new_symbol_warmup_minutes": 1440
+    },
+    "model": {
+        "conv_channels": [
+            32,
+            64
+        ],
+        "kernel_size": 5,
+        "hidden_size": 32,
+        "dropout": 0.1
+    },
+    "training": {
+        "device": "cuda",
+        "seed": 42,
+        "batch_size": 512,
+        "epochs": 20,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 3,
+        "class_weights": "none",
+        "selection_metric": "macro_f1",
+        "num_workers": 0
+    },
+    "label_alignment": "target_row",
+    "experiment": {
+        "max_symbols": null,
+        "selected_symbols": null,
+        "resolved_device": "cuda"
+    }
+}

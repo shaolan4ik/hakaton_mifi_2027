@@ -1,0 +1,42 @@
+{
+  "variant": "E",
+  "horizon": 10,
+  "threshold": {
+    "mode": "symbol_quantile",
+    "quantile": 0.55,
+    "train_end": "2026-10-16",
+    "floor_pct": 0.05,
+    "cap_pct": 1.5,
+    "exit_ratio": 0.4,
+    "note": "порог на инструмент = квантиль |r_H| на строках до train_end"
+  },
+  "split": {
+    "train_until": "2026-10-16",
+    "validation_until": "2026-10-23",
+    "test_from": "2026-10-23",
+    "purge_bars": 11,
+    "embargo_bars": 22
+  },
+  "purge_bars": 11,
+  "embargo_recommended_bars": 22,
+  "excluded_inputs": [
+    "signal_barrier",
+    "rd_value"
+  ],
+  "note": "метка строки t известна не ранее timestamp + 11 * 60000 мс",
+  "generator_version": "variant-e-notebook-v1-frozen",
+  "splits": {
+    "train": {
+      "start": "2026-10-01",
+      "end": "2026-10-16"
+    },
+    "val": {
+      "start": "2026-10-16",
+      "end": "2026-10-23"
+    },
+    "test": {
+      "start": "2026-10-23",
+      "end": "2026-10-28"
+    }
+  }
+}

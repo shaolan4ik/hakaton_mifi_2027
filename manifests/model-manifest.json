@@ -1,0 +1,916 @@
+{
+  "manifest_version": "marketscreener-model-manifest-v1",
+  "generated_at": "2026-12-20T18:35:01.204102+00:00",
+  "status": "review_candidate_not_production_acceptance",
+  "maintainer": null,
+  "git_commit": null,
+  "model_card": "reports/model-card.md",
+  "feature_schema": "manifests/feature-schema.json",
+  "selection": "LightGBM is the default inference model. CNN65 is retained for the historical common-window comparison.",
+  "models": [
+    {
+      "id": "lightgbm",
+      "role": "primary_candidate_by_macro_f1",
+      "model_name": "LightGBM",
+      "model_version": "lgb-12-local-run-v2",
+      "bundle_directory": "deployment/lightgbm",
+      "bundle_id": "f1b59feda155363553718803cd7b8fd2397f55493421a00beb95519d788a770b",
+      "bundle_file_order": [
+        "config.json",
+        "lgb_12_final.txt",
+        "FEATURE_COLS_FINAL.json",
+        "features_final.py"
+      ],
+      "bundle_hash_algorithm": "SHA-256 over repeated UTF-8 filename followed by raw file bytes, in bundle_file_order; optional absent CNN postprocessing uses literal absent.",
+      "feature_schema_id": "lightgbm-12-local-run-v2",
+      "feature_schema_resource": "manifests/feature-schema.json",
+      "timeframe": "1m",
+      "window_size": 64,
+      "label_alignment": "target_row",
+      "label_horizon": 10,
+      "classes": {
+        "values": [
+          -1,
+          0,
+          1
+        ],
+        "names": [
+          "SELL_HOLD",
+          "NEUTRAL",
+          "BUY_HOLD"
+        ]
+      },
+      "inference_device": "cpu",
+      "use_rd": false,
+      "postprocessing": "none",
+      "artifacts": [
+        {
+          "path": "deployment/lightgbm/config.json",
+          "sha256": "1587880df573c20df763ddb989b85f138bce97a9b1d824ffe98ea084285cab74",
+          "bytes": 232
+        },
+        {
+          "path": "deployment/lightgbm/lgb_12_final.txt",
+          "sha256": "917dd8009026ef2d1dc7a951f08c4551806d5718517474213dab3b7390e3d4d6",
+          "bytes": 1279620
+        },
+        {
+          "path": "deployment/lightgbm/FEATURE_COLS_FINAL.json",
+          "sha256": "e9a4d3e10590936f50349ff0f3c272208682d4f1a78c66cbfa4ea1d4103375aa",
+          "bytes": 203
+        },
+        {
+          "path": "deployment/lightgbm/features_final.py",
+          "sha256": "e32f18b63bbad5ffd4f3ec0176c47cc051c7987f5dcab2f723ad2839af18902d",
+          "bytes": 10292
+        }
+      ],
+      "evaluation": {
+        "report": "reports/comparison-test/lightgbm.json",
+        "shared_windows": 1567666,
+        "shared_symbols": 227,
+        "metrics": {
+          "macro_f1": 0.4055130485506944,
+          "accuracy": 0.4204926304455158,
+          "balanced_accuracy": 0.4063626857187103
+        },
+        "false_switch_rate": 0.8993676759393141,
+        "missed_switch_rate": 0.8233770661010289
+      },
+      "provenance": {
+        "git_commit": null,
+        "training_timestamp": null,
+        "training_environment_versions": null,
+        "unknown_fields_note": "No verified original commit, training timestamp or complete original training environment captured; evaluation environment is reported separately.",
+        "training_notebook": "notebooks/Classic_ML_descision_2.ipynb",
+        "saved_execution_counts": "31 code cells, sequential 1..31, no saved error output",
+        "export_source": "Local training export copied from inference; identical model also stored in svod in working project.",
+        "export_correction": "Original exported feature script lacked _window_features and FEATURE_COLS_43. Definitions copied verbatim from executed notebook; original export preserved in reports/lightgbm-run/features_final.original.py.",
+        "hyperparameter_search": "Exported model is the saved model from the training/evaluation cell before later grid search; lgb_best_hyperparams.json is not evidence of retraining/export of its winner.",
+        "original_report": "reports/lightgbm-run/test_metrics.json",
+        "original_test_windows": 1635678,
+        "reproduction_script": "src/models/trainLightGBM.py",
+        "reproduction_config": "configs/lightgbm_config.json"
+      },
+      "artifact_description": {
+        "format": "LightGBM text model v4",
+        "feature_count": 12,
+        "num_trees": 351,
+        "objective": "multiclass num_class:3"
+      }
+    },
+    {
+      "id": "cnn65",
+      "role": "evaluated_alternative",
+      "model_name": "cnn65",
+      "model_version": "v1",
+      "bundle_directory": "deployment/cnn65/no_rd",
+      "bundle_id": "b949628c56fd7d6388d6c4d4d21edb9a4b613263cb11667a820e9be36aad8cd5",
+      "bundle_file_order": [
+        "config.json",
+        "model.pt",
+        "normalization.json",
+        "postprocessing.json"
+      ],
+      "bundle_hash_algorithm": "SHA-256 over repeated UTF-8 filename followed by raw file bytes, in bundle_file_order; optional absent CNN postprocessing uses literal absent.",
+      "feature_schema_id": "cnn65-no-rd-relative-v1",
+      "feature_schema_resource": "manifests/feature-schema.json",
+      "timeframe": "1m",
+      "window_size": 64,
+      "label_alignment": "target_row",
+      "label_horizon": 10,
+      "classes": {
+        "values": [
+          -1,
+          0,
+          1
+        ],
+        "names": [
+          "SELL_HOLD",
+          "NEUTRAL",
+          "BUY_HOLD"
+        ]
+      },
+      "inference_device": "cpu",
+      "use_rd": false,
+      "postprocessing": "none",
+      "artifacts": [
+        {
+          "path": "deployment/cnn65/no_rd/config.json",
+          "sha256": "11b6070b9dd7e9a2d089cbbdec470bd1ceed859045a21af762b7d89691b3963f",
+          "bytes": 1201
+        },
+        {
+          "path": "deployment/cnn65/no_rd/model.pt",
+          "sha256": "bd8eec55d78c100abf108cd6619ca6795e3e47a6758596acd22ecd7d96d9dfa3",
+          "bytes": 64859
+        },
+        {
+          "path": "deployment/cnn65/no_rd/normalization.json",
+          "sha256": "318b1ad111ce696c6d0c84eac4ae25e990a88aaa0f89088119b16d4c56188145",
+          "bytes": 149197
+        },
+        {
+          "path": "deployment/cnn65/no_rd/postprocessing.json",
+          "sha256": "49255f0bf6fe0e9c79b89955eb2847e8c324feb26cda5d6b390b5b7b5fb5874c",
+          "bytes": 38
+        },
+        {
+          "path": "deployment/cnn65/no_rd/metrics.json",
+          "sha256": "c2ecc84fae3fde0871264137385ef19023148ef47a1434b439930117ee31d6b3",
+          "bytes": 14404
+        }
+      ],
+      "evaluation": {
+        "report": "reports/comparison-test/cnn65.json",
+        "shared_windows": 1567666,
+        "shared_symbols": 227,
+        "metrics": {
+          "macro_f1": 0.40046555883715235,
+          "accuracy": 0.48000147990707204,
+          "balanced_accuracy": 0.42719426445612374
+        },
+        "false_switch_rate": 0.8259754276505463,
+        "missed_switch_rate": 0.8885406260209179
+      },
+      "provenance": {
+        "git_commit": null,
+        "training_timestamp": null,
+        "training_environment_versions": null,
+        "unknown_fields_note": "No verified original commit, training timestamp or complete original training environment captured; evaluation environment is reported separately.",
+        "training_configuration": "deployment/cnn65/no_rd/config.json",
+        "training_device_as_recorded": "cuda",
+        "training_windows_as_recorded": 4461084,
+        "training_symbols_as_recorded": 232,
+        "best_epoch_as_recorded": 4,
+        "recorded_validation_macro_f1": 0.3777087988018309
+      },
+      "artifact_description": {
+        "format": "PyTorch state_dict",
+        "input_channels": 5,
+        "input_steps": 64,
+        "config": "deployment/cnn65/no_rd/config.json"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "path": ".gitattributes",
+      "sha256": "8ab3f3f8304c87ac5374012a9e0a6e491549a7115644bbd0c0a2079d855e1a2f",
+      "bytes": 2752
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "584a767c9ef1ef94b8bfae0bd76731d3181e1cba9f16ae3a7c640cffecf75cd0",
+      "bytes": 853
+    },
+    {
+      "path": "NOTEBOOKS-START.md",
+      "sha256": "8fdcf475596596588d8a20ba08ee8b9d8573079a733832496125f0a2e2b49b94",
+      "bytes": 1721
+    },
+    {
+      "path": "README.md",
+      "sha256": "c77ba44a862be47624d4b2cf362243d0f75fe5fbd4e8812a3bff3c332d6bbc0e",
+      "bytes": 11864
+    },
+    {
+      "path": "RUN-EXTERNAL-DATA.md",
+      "sha256": "bf280af06639b0d165bd6d87732deaee6b6dcd4c2938db6814ba10269addb7a3",
+      "bytes": 6065
+    },
+    {
+      "path": "configs/cnn65_config.json",
+      "sha256": "249cdbae4aa18977ee8abe0ef8c4ccbb9e10566934a83267a7399f37889647a9",
+      "bytes": 1115
+    },
+    {
+      "path": "configs/cnn65_config_rd.json",
+      "sha256": "5a97e2484c20f2c20e0001938bf4654aab6bb50c9bb7bd65494629a6daeaac37",
+      "bytes": 1114
+    },
+    {
+      "path": "configs/cnn65_config_rd_relative.json",
+      "sha256": "e6ae4c66c2b6899b18ad71fe75b80b8f04068782f46def1ede77011b35b300bb",
+      "bytes": 1123
+    },
+    {
+      "path": "configs/cnn65_config_relative.json",
+      "sha256": "683233372b61af0f182702674f05e1d9338e20e0507ea3a85fe3624d92fb4784",
+      "bytes": 1124
+    },
+    {
+      "path": "configs/cnn_config.json",
+      "sha256": "1927262de23e2efec6429970883ba2c3cec67759fbfed8e469343117f07cf6cc",
+      "bytes": 1077
+    },
+    {
+      "path": "configs/cnn_config_rd.json",
+      "sha256": "3f551cb5932dfd79acddf2e02bdfdd3ad510c53c0d802275f7366c447541b5d3",
+      "bytes": 1076
+    },
+    {
+      "path": "configs/cnn_config_rd_relative.json",
+      "sha256": "af69e8ed85cc683a010d69f14398ccc89fe849ede64c8e79d5c120738105b55a",
+      "bytes": 1085
+    },
+    {
+      "path": "configs/cnn_config_relative.json",
+      "sha256": "116a318d51bfb2b4656b92ea7e433872cc23afdf28176ae061119147072646e3",
+      "bytes": 1086
+    },
+    {
+      "path": "configs/comparison.json",
+      "sha256": "fc984b384afb5c2cc2492a3fc431dc6a0707632a7ce35201432279d89b8aeb7f",
+      "bytes": 473
+    },
+    {
+      "path": "configs/lightgbm_config.json",
+      "sha256": "aa3eeb89eaf28d1b2b819230f07d7ce3773089108f79e08c84dccbda13acbe55",
+      "bytes": 1760
+    },
+    {
+      "path": "configs/marketscreener-trained.json",
+      "sha256": "b37cb1c29ddf45b1662013be400588271ab6151134bb9af12f96dbb4f76f076b",
+      "bytes": 529
+    },
+    {
+      "path": "configs/marketscreener.json",
+      "sha256": "33889b86a638cde92748aa47e00571e098786eb3f2c7f6e7249f0e644d24e408",
+      "bytes": 1058
+    },
+    {
+      "path": "configs/notebook-rule-thresholds.json",
+      "sha256": "a3a3dc656eb217519b1363465c5f95519c357c2e69f360071a0833a339f8716c",
+      "bytes": 33549
+    },
+    {
+      "path": "configs/split_config.json",
+      "sha256": "fd23613bafbd3090a1c99377ba76aaca9a56758a0359cc44131ee840d95dda67",
+      "bytes": 673
+    },
+    {
+      "path": "configs/variant_e.json",
+      "sha256": "05fdde929437bf364b9ed1667817929094aaa70a73c293474c7d4a2076edc1d3",
+      "bytes": 1048
+    },
+    {
+      "path": "deployment/Run-Replay.sh",
+      "sha256": "19ef8af30330486869cd20d683f2e3831f737160051ba69d3e384e7a92ac51bd",
+      "bytes": 578
+    },
+    {
+      "path": "deployment/Show-Charts.sh",
+      "sha256": "b54a945680467640d35f345c3f977463a69dc24cbf48ef37d04f7cb25cfbabb1",
+      "bytes": 1858
+    },
+    {
+      "path": "fixtures/marketscreener/response_001.json",
+      "sha256": "0332b2e677d20fc73f6f46e53350c242922eff99ff64e7df4342768da5ad0b05",
+      "bytes": 57927
+    },
+    {
+      "path": "fixtures/marketscreener/response_002.json",
+      "sha256": "1760fa3a71a36f0ec9512d6a72b329da428a48f03c80e823366e2cd960a9772f",
+      "bytes": 68072
+    },
+    {
+      "path": "manifests/dataset-manifest.json",
+      "sha256": "88cc75dff0069638eb981525562078bd462d4b7d5678b291bdab711f5425c9b2",
+      "bytes": 8155140
+    },
+    {
+      "path": "manifests/feature-schema.json",
+      "sha256": "665a4b8ccf14bf7c7c36ef64fc023fcbc48977d5d33f94a5aceb2593b8b23439",
+      "bytes": 11484
+    },
+    {
+      "path": "manifests/label-definition.json",
+      "sha256": "4ecd18cf5fefdcb9b6933933c4bc8dc471456ead4307a24fb3d1f726473a0c2c",
+      "bytes": 1006
+    },
+    {
+      "path": "manifests/split-manifest.json",
+      "sha256": "35983689ae962c14b98cf8403b52fc0a51f145054a8aeb3401d350d940b94759",
+      "bytes": 230955
+    },
+    {
+      "path": "notebooks/Classic_ML_descision_2.ipynb",
+      "sha256": "303c4e655ba21b6fe13a215af94489d8ed3b9769dfa2249151d01119f6119b01",
+      "bytes": 424738
+    },
+    {
+      "path": "notebooks/label_variants_comparison.ipynb",
+      "sha256": "38f540d53f028b0f57d4e51a11c4de0580c2dbe84810788a3829274380cb650a",
+      "bytes": 90409
+    },
+    {
+      "path": "reports/COMPARISON-RUN.md",
+      "sha256": "f11c4d4981558bac419908b3683aeaf5ee29817eb48b16c8304e5ea505f9fdea",
+      "bytes": 11222
+    },
+    {
+      "path": "reports/clean-cpu-check.json",
+      "sha256": "f11df2980527085c0bc997d6bde6542cf9be39c89b4d0f8a996237339917c3e3",
+      "bytes": 1884
+    },
+    {
+      "path": "reports/clean-cpu-check.md",
+      "sha256": "4f52a1b11094834741498f148e25fbb08dd7737009b21361a4ed3934bba729a7",
+      "bytes": 3871
+    },
+    {
+      "path": "reports/clean-cpu-comparison/comparison.json",
+      "sha256": "ba6961bc99f7ff5f89eb06f3835738fe6a13c19a994d1c80be38ab9e36acf680",
+      "bytes": 5704
+    },
+    {
+      "path": "reports/clean-cpu-comparison/export-check.json",
+      "sha256": "4a91e5f8f17fec58bd6851ae0ca35499eb1365db17286d739a5780f45d1e6025",
+      "bytes": 260
+    },
+    {
+      "path": "reports/clean-cpu-environment.json",
+      "sha256": "2fd35989b4261ccdef8def1cf415c118d0d5cab4ddb8f28300b7a38b8150f308",
+      "bytes": 2387
+    },
+    {
+      "path": "reports/clean-cpu-label-check.json",
+      "sha256": "363be6970679c71c09c2a672daa2e246efac768fc719b47055359f1696dcd68a",
+      "bytes": 7370
+    },
+    {
+      "path": "reports/clean-cpu-runtime-check.json",
+      "sha256": "8baa9176e2a4c0aa4865185528ea67b2402c1968cb3caca18412858c8fbf165d",
+      "bytes": 421
+    },
+    {
+      "path": "reports/clean-cpu-test-status.json",
+      "sha256": "91acec32a119ed4fc11ecbd503a5dfff401f6aac5ffc84ae536344398b092f5c",
+      "bytes": 373
+    },
+    {
+      "path": "reports/clean-cpu-tests.txt",
+      "sha256": "ea8cf2f93acfe63383d7bca2a6c566773cff1f4cdd52a6d39ce8f2e5ae143eb2",
+      "bytes": 11414
+    },
+    {
+      "path": "reports/cnn65-selection.md",
+      "sha256": "a1c537214d9e5889737f195fa1f4ef388820890b03c508953def37a257538c48",
+      "bytes": 6840
+    },
+    {
+      "path": "reports/comparison-interpretation.md",
+      "sha256": "e7a2fbbb9e15c7fa53fcf6c1019059c22d936b0e78bd4fc62390a9581286e212",
+      "bytes": 8503
+    },
+    {
+      "path": "reports/comparison-test/cnn65.json",
+      "sha256": "b2c39e10f7dc87ef8db97e52d9d0db110af83fa2d2087bb657db9b28943567ad",
+      "bytes": 5809
+    },
+    {
+      "path": "reports/comparison-test/comparison.json",
+      "sha256": "6e577e251c7ef3f44758506232e984f4f660c59367fb81690c77b624859956e9",
+      "bytes": 121220
+    },
+    {
+      "path": "reports/comparison-test/evaluation.md",
+      "sha256": "7fa5f9cce362bbf8852cf21ccf37c622248bd498c8d740827b261352fa6481ce",
+      "bytes": 9314
+    },
+    {
+      "path": "reports/comparison-test/export-check.json",
+      "sha256": "d23297053fc4b421b840c1413e7854a218911501ab9bd1ef8103263d50c99f6c",
+      "bytes": 264
+    },
+    {
+      "path": "reports/comparison-test/lightgbm.json",
+      "sha256": "3f159ad0fbc4a1acc5bb2954f6991346f04727f7b544c37a023a9716cebf9128",
+      "bytes": 5813
+    },
+    {
+      "path": "reports/comparison-test/majority.json",
+      "sha256": "c80a48ec82ad7a54a5b0ca68ee8a09ea21f5321c6e50e360cc0d3536b3f7b6b7",
+      "bytes": 5164
+    },
+    {
+      "path": "reports/comparison-test/rule.json",
+      "sha256": "fb33706f52424babaef2282a13966d3265fda86f83de7ebc9c4b02ab8162b6de",
+      "bytes": 5586
+    },
+    {
+      "path": "reports/comparison-test/summary.csv",
+      "sha256": "d17f12c2bb3ff8989eac8512bcbf14bc4514c76e770e8816f4c844224c736c3e",
+      "bytes": 505
+    },
+    {
+      "path": "reports/data-audit-check.json",
+      "sha256": "00b74c8dd768b268f07603e3c3ab59116e157337fca5a27bcff77c2b56a37797",
+      "bytes": 2792
+    },
+    {
+      "path": "reports/data-audit.md",
+      "sha256": "d95558b7d754ca4d72b8f98f501e2e8aea3f5a9e83afb378162948d559d2e52d",
+      "bytes": 16943
+    },
+    {
+      "path": "reports/data-checks/compare_splits_with_notebook.py",
+      "sha256": "45611cb2bf015ae96af9e363a9aff5e4676dfe636f111fa331badef569f51a22",
+      "bytes": 7357
+    },
+    {
+      "path": "reports/data-checks/compare_windows_with_notebook.py",
+      "sha256": "f78f8420148e05ab5bd2396561499c74d21699beb725ecdad93079f603c6e66b",
+      "bytes": 11975
+    },
+    {
+      "path": "reports/data-checks/copy-provenance.json",
+      "sha256": "f8eb750013d8312899b439e95c00a8c15a8dd24bb32fbd4a984b60a390d5ca9b",
+      "bytes": 3357
+    },
+    {
+      "path": "reports/data-checks/notebook-split-check.json",
+      "sha256": "fce8d63e5ba26ab851d3d23a87ae8299014a792f6b23db62238f90ac30c7d588",
+      "bytes": 23479
+    },
+    {
+      "path": "reports/data-checks/raw-to-splits.json",
+      "sha256": "3c170278757302876d25f5a1bfef9bb8ed08e910f32a9c78753091e542c403ae",
+      "bytes": 281680
+    },
+    {
+      "path": "reports/data-checks/split-notebook-check.md",
+      "sha256": "9d0bffdef7a5ff3e1dd25b72d182691d6166609a17e8ac5a38db59b1da651e23",
+      "bytes": 4385
+    },
+    {
+      "path": "reports/data-checks/window-notebook-check.json",
+      "sha256": "4c57fafe3deb66cf2293ae6da267872354a2c8add59a0e1b223f636a77fab8eb",
+      "bytes": 922790
+    },
+    {
+      "path": "reports/data-checks/window-notebook-check.md",
+      "sha256": "5d66acc8c432d2ee8683406ccf991c33cc6992a8afef67dc68f1818e6e4f217f",
+      "bytes": 4987
+    },
+    {
+      "path": "reports/data-split.md",
+      "sha256": "6c1b0fce9adb9e66ce9ca74a1072e45a8682ab92e525b2175b4b7428c7991f39",
+      "bytes": 15966
+    },
+    {
+      "path": "reports/dependencies-check.json",
+      "sha256": "e0f75313eaa7b413b8353e77359bd691997dbaaedb5efab8866d8e161efce843",
+      "bytes": 1677
+    },
+    {
+      "path": "reports/evaluation.md",
+      "sha256": "5270eebecd2d27d0afa596b2db15a161978fab0478a5e742e4dac8fddf6056e7",
+      "bytes": 17867
+    },
+    {
+      "path": "reports/integration-check.json",
+      "sha256": "8324a959bceb0efba06e55b9e839e49fc4c359e45b0b8fdfa15589557a382561",
+      "bytes": 10838
+    },
+    {
+      "path": "reports/integration.md",
+      "sha256": "5d31cfa153a5e0d9cb4530527122841692a643b4f429c737531046300dca842c",
+      "bytes": 11683
+    },
+    {
+      "path": "reports/lightgbm-run/test_metrics.json",
+      "sha256": "bcc24e300d804786df506ca589513ce4115e4e4210bf49f7b0cd54fa603ce664",
+      "bytes": 274
+    },
+    {
+      "path": "reports/model-card.md",
+      "sha256": "c065c2b9e5d4f1b0f1c74427bc7e795921462cb7ed1fbf5a262e279991851a70",
+      "bytes": 18869
+    },
+    {
+      "path": "reports/notebook-consistency.json",
+      "sha256": "32ad7041058f87926f127f724baad516bfbba02c764ea182f57a8f682f6bd61b",
+      "bytes": 15077
+    },
+    {
+      "path": "reports/notebook-consistency.md",
+      "sha256": "d6b0743ba963a3e79a7fd85eaabbffee2695ab954b2a4f5e41d4875fc4e786e9",
+      "bytes": 8738
+    },
+    {
+      "path": "reports/notebook-rule-check.json",
+      "sha256": "5611c2944eb6e3b691dacf378cae3f5f01353c52ce54a3c4758b4a595b7b0060",
+      "bytes": 284
+    },
+    {
+      "path": "reports/notebook-rule-source.txt",
+      "sha256": "7099d110b0eddbf2bc6f41bc42cc198fcdfd8c625db0a4e4f0f8685f06c4a7bc",
+      "bytes": 749
+    },
+    {
+      "path": "reports/notebook-rule.md",
+      "sha256": "3baf2bdcf84687fb579b1b98094b4df40a040bf6361ad6d8effcd1f939b93b57",
+      "bytes": 3451
+    },
+    {
+      "path": "reports/portable-launcher-check.json",
+      "sha256": "262b8c8f7aad473e952bbab8e2aa0c8ab523f0101b8366219bb5c1c4bfac224a",
+      "bytes": 1106
+    },
+    {
+      "path": "reports/preparation-smoke-check.json",
+      "sha256": "a645e7b10b6f3f138368c9dbc96af65267e69c311e9b811057929da4a95b9523",
+      "bytes": 1512
+    },
+    {
+      "path": "reports/preparation-tests.txt",
+      "sha256": "c5ed553a36295c29ac011a279f47d3eedc030b516707d50e19d0455d9dd8367e",
+      "bytes": 14500
+    },
+    {
+      "path": "reports/project-relative-paths-check.json",
+      "sha256": "a4bf418d31927723d346cd9f33f09e806b3d9a453280bb1e64ebfafab3264175",
+      "bytes": 1659
+    },
+    {
+      "path": "reports/project-relative-tests.txt",
+      "sha256": "8822b7cfded36de6bf15aea73d384be018a6488b015b5c7d93d466fc49fa883f",
+      "bytes": 14603
+    },
+    {
+      "path": "reports/relative-paths-check.json",
+      "sha256": "ee4702b7c9e319f4a58a888c79e31828532290674aacd1ad57adaebe28b94d9e",
+      "bytes": 8274
+    },
+    {
+      "path": "reports/variant-e-reproduction.json",
+      "sha256": "14600ca2372a73b80a51397785f88f0f9d73dd7581c299e79db5ea08f8f171fd",
+      "bytes": 669477
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "d813e56504492f9a3dcc264b7b799b9ee26b33028f9609f051d10a14104a09da",
+      "bytes": 515
+    },
+    {
+      "path": "src/data/datasetCNN.py",
+      "sha256": "2f4bb47a3904e296f644f691973917048630c12953c16cb1f08bd69d26c2fc93",
+      "bytes": 37083
+    },
+    {
+      "path": "src/data/expand_variant_e.py",
+      "sha256": "27e860b13b81849836b3a19a5c666ce232dd6d1e8abe9464a593077a09566cc9",
+      "bytes": 23173
+    },
+    {
+      "path": "src/data/prepare_dataset.py",
+      "sha256": "29ed5ab9e020538653aba2f19ec4da74ffb9fb547057ee11481ea0c48761f051",
+      "bytes": 7401
+    },
+    {
+      "path": "src/data/split_labels.py",
+      "sha256": "19c3d427d00dac95c76b07904ba043af192b2f13da058de3987d4c8bbe7c7cbb",
+      "bytes": 17003
+    },
+    {
+      "path": "src/labels/generate_variant_e.py",
+      "sha256": "bf1a1d70cf1aa1d4d9dc1b34cb8ace10bfc7a5c8782071e6331578c24cbe427e",
+      "bytes": 15327
+    },
+    {
+      "path": "src/models/compare_models.py",
+      "sha256": "dc85942519db391d0049600be5c7d1cef90b9a4f6f953167f9a5dfc9fa819e88",
+      "bytes": 14553
+    },
+    {
+      "path": "src/models/export_lightgbm.py",
+      "sha256": "37cd6ce688a89f2590ce00b5bd18064f4b70a639a642c3edc4148773865e052d",
+      "bytes": 5309
+    },
+    {
+      "path": "src/models/notebook_rule.py",
+      "sha256": "898f92a0571c06a939bd33f9f4a78c87b42ff5bb081576a2647e13aa374665c1",
+      "bytes": 3966
+    },
+    {
+      "path": "src/models/predictCNN.py",
+      "sha256": "11888b079e2a9f3287b450ca7cc48d92c9f2e76c60371ce53e70313488d24096",
+      "bytes": 21331
+    },
+    {
+      "path": "src/models/prepareCNN65.py",
+      "sha256": "5c1c0ecb656ec80b54739dc864a2a6233d3b6f56a4707beaea661027923e9ea5",
+      "bytes": 3751
+    },
+    {
+      "path": "src/models/trainLightGBM.py",
+      "sha256": "df041d613bdd8cd9c51bd8e8608eb1e179dc7232ddc4c0a4964db03924934335",
+      "bytes": 21140
+    },
+    {
+      "path": "src/models/verify_comparison.py",
+      "sha256": "2b1e4b59ff43f14ef133fc858a9214c4691dd8e72717cf3edf3b2820a53274ce",
+      "bytes": 3342
+    },
+    {
+      "path": "src/service/integration_check.py",
+      "sha256": "4387f884edc9d952ee660970301124e0d9849dca1f464b5e7874aadb437af44f",
+      "bytes": 10293
+    },
+    {
+      "path": "src/service/mock_receiver.py",
+      "sha256": "bb9c5d5902ab4d323a5a6691f48af54a1b71cc1fe1701e252c024c6f2c1840d9",
+      "bytes": 6114
+    },
+    {
+      "path": "src/service/verify_model_manifest.py",
+      "sha256": "7f5434e0c5931473b8d69c060c1f6bf780d32e2d3376541bd44079a3c4968059",
+      "bytes": 6494
+    },
+    {
+      "path": "tests/test_integration_contract.py",
+      "sha256": "c6dbc46675954e232aed560a5f9928207b9ddbcb0261671c7ea993c6ce4885f5",
+      "bytes": 2802
+    },
+    {
+      "path": "tests/test_marketscreener_cli.py",
+      "sha256": "9f67ed90fc9c55ebb3c0cc865dec48916e181fc95f60c9eb2b8d56deb6cab66f",
+      "bytes": 6518
+    },
+    {
+      "path": "tests/test_preparation.py",
+      "sha256": "ce45a2e7d4ee3ca13805cb55fb96f562b8dea386cb05a1645ce74c279ff4f0dc",
+      "bytes": 3988
+    },
+    {
+      "path": "tests/test_project_paths.py",
+      "sha256": "f9a9782431f021f9f107775d7fb78ca083bcc140c6a6f1357adb58d3d3fe2fb0",
+      "bytes": 5037
+    },
+    {
+      "path": "tests/test_train_lightgbm.py",
+      "sha256": "b2e032c9343a3c9d28f55a81259c1959b8d35dd89f3cc3b373a23e4a105d1a2c",
+      "bytes": 5955
+    },
+    {
+      "path": "tests/test_trained_runtime.py",
+      "sha256": "ec91360f3d348dd31b141e21963f0fc88a5d7489f9ba8a15524457ea45bd0426",
+      "bytes": 4043
+    }
+  ],
+  "data": {
+    "dataset_version": "marketscreener-2026-10-v1",
+    "split_version": "v1",
+    "label_variant": "E",
+    "label_generator_version": "variant-e-notebook-v1-frozen",
+    "splits": {
+      "train": {
+        "start": "2026-10-01",
+        "end": "2026-10-16"
+      },
+      "val": {
+        "start": "2026-10-16",
+        "end": "2026-10-23"
+      },
+      "test": {
+        "start": "2026-10-23",
+        "end": "2026-10-28"
+      }
+    },
+    "label_parameters": {
+      "horizon": 10,
+      "quantile": 0.55,
+      "exit_ratio": 0.4,
+      "floor_pct": 0.05,
+      "cap_pct": 1.5
+    },
+    "raw_manifest": "manifests/dataset-manifest.json",
+    "raw_data_included": false,
+    "raw_data_access_instruction": "RUN-EXTERNAL-DATA.md",
+    "label_reproduction": {
+      "report": "reports/variant-e-reproduction.json",
+      "symbols": 243,
+      "rows": 8184077,
+      "matches_reference": true
+    },
+    "audit_report": "reports/data-audit.md",
+    "audit_evidence": "reports/data-audit-check.json",
+    "raw_data_directory": "data/marketscreener-2026-10-v1",
+    "label_definition": "manifests/label-definition.json",
+    "label_generator": "src/labels/generate_variant_e.py",
+    "label_source_notebook": "notebooks/label_variants_comparison.ipynb",
+    "historical_label_thresholds_included": false,
+    "generated_label_thresholds": "data/processed/labels/deadband-by-symbol.csv",
+    "generated_expanded_label_manifest": "data/processed/ready/label-split-manifest.json"
+  },
+  "evaluation": {
+    "report": "reports/comparison-test/comparison.json",
+    "split": "test",
+    "scope": "full",
+    "common_windows": 1567666,
+    "common_symbols": 227,
+    "excluded_unknown_symbols": [
+      "ALT",
+      "ARIA",
+      "BIRB",
+      "BMT",
+      "DOOD",
+      "HAEDAL",
+      "IOST",
+      "IRYS",
+      "MITO",
+      "ORDER",
+      "SSPC"
+    ],
+    "same_keys_for_all_models": true,
+    "pristine_independent_holdout": false,
+    "baseline_names": [
+      "majority",
+      "rule"
+    ],
+    "versions_observed_during_evaluation": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "torch": "2.9.1+cu128",
+      "lightgbm": "4.6.0"
+    },
+    "prediction_export": {
+      "path": "reports/comparison-test/predictions.csv.gz",
+      "sha256": "e8a6c016a6e5aa06c3366908faa493c0419430c62d0169da6cbdf33e96f3fb1b",
+      "bytes": 61920593
+    },
+    "cpu_threads": 1,
+    "confidence_calibration_verified": false,
+    "comparison_instructions": "reports/COMPARISON-RUN.md",
+    "baseline_definition": {
+      "rule": "original_notebook_r10_er10",
+      "source": "notebooks/Classic_ML_descision_2.ipynb, cell 54",
+      "implementation": "src/models/notebook_rule.py",
+      "frozen_thresholds": "configs/notebook-rule-thresholds.json",
+      "calibration_split": "train",
+      "notebook_rule_report": "reports/notebook-rule.md"
+    },
+    "additional_cpu_environment_check": {
+      "report": "reports/clean-cpu-check.json",
+      "scope": "limited",
+      "comparison_windows": 400,
+      "comparison_symbols": 2,
+      "labels_checked_rows": 74860,
+      "same_classes_and_probabilities_as_original_smoke": true
+    }
+  },
+  "readiness": {
+    "artifact_loading_and_saved_fixture_inference_verified": true,
+    "full_common_window_evaluation_verified": true,
+    "label_reproduction_verified": true,
+    "clean_environment_install_verified": true,
+    "full_training_reproduction_verified": false,
+    "new_independent_period_verified": false,
+    "official_output_contract_verified": false,
+    "documentation_enforced_by_worker": false,
+    "preflight_command": "python -m src.service.verify_model_manifest --archived-reports PATH_TO_ARCHIVED_REPORTS",
+    "clean_environment_scope": {
+      "platform": "Windows x64, same physical computer, new isolated venv",
+      "python": "3.12.10",
+      "torch": "2.9.1+cpu",
+      "tests_passed": 71,
+      "report": "reports/clean-cpu-check.json",
+      "full_training_repeated": false,
+      "scope_note": "Historical CPU check; it predates the current unified requirements."
+    },
+    "exact_saved_notebook_prediction_parity_verified": false,
+    "notebook_consistency_report": "reports/notebook-consistency.json",
+    "submission_relative_paths_verified_without_training": true,
+    "submission_relative_paths_report": "reports/relative-paths-check.json",
+    "portable_launcher_shell_check": "reports/portable-launcher-check.json",
+    "macos_linux_full_runtime_verified": false,
+    "source_split_and_notebook_windows_check": {
+      "index": "reports/data-checks/window-notebook-check.md",
+      "source_rows": 8184077,
+      "notebook_windows": 8017940,
+      "calendar_and_stored_csv_match": true,
+      "window_selection_match_on_common_coverage": true,
+      "cnn_scaler_coverage_exclusions_documented": true,
+      "training_or_inference_performed": false,
+      "historical_reports_copied_byte_for_byte": true
+    },
+    "in_memory_mock_receiver_integration": {
+      "report": "reports/integration.md",
+      "evidence": "reports/integration-check.json",
+      "models": [
+        "lightgbm",
+        "cnn65"
+      ],
+      "passed_scenarios": 32,
+      "passed_unit_tests": 4,
+      "real_frozen_weights": true,
+      "fixture_only": true,
+      "official_external_output_verified": false,
+      "full_process_restart_durability_verified": false
+    },
+    "external_dataset_preparation": {
+      "guide": "RUN-EXTERNAL-DATA.md",
+      "report": "reports/preparation-smoke-check.json",
+      "real_csv_files_checked": 52,
+      "real_rows_checked": 74860,
+      "labels_match_reference": true,
+      "unit_suite_passed": 78,
+      "complete_lightgbm_export_load_verified": true,
+      "full_dataset_run_performed": false,
+      "training_performed": false
+    },
+    "unified_dependencies": {
+      "file": "requirements.txt",
+      "evidence": "reports/dependencies-check.json",
+      "resolution_verified_platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "full_installation_verified": false,
+      "old_clean_environment_check_is_historical": true
+    },
+    "project_relative_workflow": {
+      "report": "reports/project-relative-paths-check.json",
+      "guide": "RUN-EXTERNAL-DATA.md",
+      "relocation_test_passed": true,
+      "unit_tests_passed": 79,
+      "env_paths_required": false,
+      "full_training_performed": false
+    },
+    "historical_raw_files_manifest_hashes_verified": true,
+    "raw_csv_available_for_recheck_in_submission": false
+  },
+  "limitations": [
+    "October test was viewed earlier; do not claim untouched final holdout.",
+    "Common-window evaluation excludes 11 symbols lacking train CNN scalers; it does not measure full online coverage of LightGBM.",
+    "Models used different historical training/sample-selection pipelines.",
+    "Original fit_delta calibrates by row timestamp < train_end without an explicit availability-time cutoff; preserved for exact reproduction, see reports/variant-e-reproduction.md.",
+    "The submission contains manifests and prepared evidence. Full clean-environment training reproduction and raw data delivery remain pending.",
+    "Five of 1,567,666 shared LightGBM classes differ from saved notebook predictions. Targeted diagnosis reproduces them via pandas full-history rolling std_15 numerical residuals; isolated API windows give zero. See reports/notebook-consistency.md. No retraining performed.",
+    "Saved comparison runs retain the notebook/split-config hashes from before the documented path-only adaptation. Their metrics and prediction CSVs were not rewritten; final independent reproduction must write a new run directory."
+  ],
+  "updated_at": "2026-12-20T21:39:20.854786+00:00",
+  "default_runtime": {
+    "config": "configs/marketscreener-trained.json",
+    "worker": "src/service/worker.py",
+    "charts": "src/service/charts.py",
+    "model_ids": [
+      "lightgbm"
+    ],
+    "weights": "deployment/lightgbm/lgb_12_final.txt",
+    "poll_seconds": 60
+  },
+  "report_packaging": {
+    "included_reports": [
+      "reports/data-audit.md",
+      "reports/evaluation.md",
+      "reports/integration.md",
+      "reports/model-card.md"
+    ],
+    "additional_evidence": "Archived separately with paths relative to the original reports directory.",
+    "archived_reports_argument": "--archived-reports"
+  }
+}

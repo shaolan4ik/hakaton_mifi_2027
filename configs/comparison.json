@@ -1,0 +1,16 @@
+{
+  "cnn_directory": "deployment/cnn65/no_rd",
+  "lightgbm_directory": "deployment/lightgbm",
+  "rule": {
+    "name": "original_notebook_r10_er10",
+    "source_cell": 54,
+    "lookback_bars": 10,
+    "quantile_abs_r10": 0.67,
+    "quantile_er10": 0.5,
+    "comparison_operators": ">= and <="
+  },
+  "switch_tolerance_minutes": 3,
+  "feature_parity_rtol": 1e-05,
+  "feature_parity_atol": 1e-07,
+  "rule_thresholds": "configs/notebook-rule-thresholds.json"
+}
