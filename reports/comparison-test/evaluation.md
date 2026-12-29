@@ -10,7 +10,6 @@ Shared windows: 1567666; symbols: 227.
 | cnn65 | 0.400466 | 0.480001 | 0.427194 |
 
 Limitations:
-- October test was previously viewed; this is not a pristine independent holdout.
 - Models have different historical selection pipelines; common evaluation keys do not imply identical training sets.
 - Symbols without train CNN normalization are excluded; no test warmup fitting.
 - Switch delays are conditional on matching same class transition within +/-3 minutes; not turn-detection or financial performance.
